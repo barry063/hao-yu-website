@@ -1,16 +1,28 @@
 # Website update plan and verification contract
 
 Created: 5 October 2026. Baseline: website commit `2c3ba49`.
-Plan version: 1.14. Release-1 milestone: `LIVE_CONTENT_VERIFIED_BROWSER_QA_DEFERRED`.
+Plan version: 1.17. Release-1 milestone: `LIVE_CONTENT_VERIFIED_BROWSER_QA_DEFERRED`.
 Workflow milestone: `P01_P06_COMPLETE_LIVE_VERIFIED`.
 Watcher milestone: `P07_COMPLETE_INSTALLED_VERIFIED`.
 November content milestone: `LIVE_VERIFIED`; N01–N04 DONE.
+
+1 December publication-refresh milestone: `APPROVED_FOR_PUBLICATION`;
+D01–D04 DONE; D05 IN_PROGRESS. The user accepted both previews and CVs and said:
+“Looks good. Please publish both language versions and the updated CVs, then
+verify the live site, language switching and matching CV downloads.” This
+supplies exact-candidate approval, promotion, commit/push, PR/merge, publication
+through the existing GitHub Pages main/root route and live verification.
+Candidate: `ebf084e053a4f9419a74a91abcf0881e21a79531ff582e3856bba0913a5fe174`.
+See [the December candidate review](releases/2026-12-01-publication-review.md),
+[checks](releases/2026-12-01-publication-review-checks.json) and
+[publication refresh plan](2026-12-01_PUBLICATION_REFRESH_PLAN.md).
+The earlier preview-only boundary is historical; review is complete.
 
 17 November bilingual milestone: `LIVE_VERIFIED`; L01–L07 DONE.
 Both language versions and their matching CV downloads passed live verification.
 See [the deployment report](releases/2026-11-17-bilingual-deployment.md) and
 [checks](releases/2026-11-17-bilingual-deployment-checks.json).
-Current release instruction: the user accepted the revised previews and said,
+17 November release instruction (fulfilled): the user accepted the revised previews and said,
 “Looks good now. Please publish both language versions and verify that the live
 website switches languages correctly and offers the right CV download for each
 version.” This authorises exact-candidate approval, promotion, commit, push,
@@ -24,7 +36,7 @@ The user requested a tangible plan first for English and
 Chinese website versions, with each page offering only its matching-language CV.
 See [the bilingual plan and checklist](2026-11-17_BILINGUAL_WEBSITE_PLAN.md) and
 [planning checks](2026-11-17-bilingual-planning-checks.json). Proposed defaults:
-Current editorial candidate: `16ed68b83b58b8899e5c618ca6a90e04701a8efbb9f2f08830f12452ce5cf45b`.
+17 November released candidate: `16ed68b83b58b8899e5c618ca6a90e04701a8efbb9f2f08830f12452ce5cf45b`.
 See [the editorial review](releases/2026-11-17-bilingual-editorial-review.md) and
 [checks](releases/2026-11-17-bilingual-editorial-review-checks.json).
 English at the existing root, Simplified Chinese at `/zh/`, an English/中文
@@ -260,6 +272,11 @@ decision. `DONE` requires every listed acceptance criterion to pass with evidenc
 | L05 | Extend bilingual candidate, validation and release workflow | L02 contract; L03/L04 interfaces | DONE | L05-A–E PASS: both PDFs/pages, exact gate, first-release rollback, seven-source manual preparation |
 | L06 | Verify and present bilingual candidate | L02–L05 | DONE | L06-A–D PASS: 90/90 full plus 22/22 affected tests, both-locale browser/PDF/project-path checks; bilingual report |
 | L07 | Publish and verify both versions | L06; applicable release authority | DONE | L07-A–C PASS; PR #7, successful Pages deployment, both live languages and actual matching CV downloads; 17 November deployment report |
+| D01 | Identify post-release CV infrastructure changes and prepare publication plan | Current sources and released dataset | DONE | D01-A–C PASS; 1 December publication plan/checks; exact seven-source historical baseline, six changed sources |
+| D02 | Support online-first records and prepare bilingual content | D01; implementation instruction | DONE | D02-A–D PASS; exact online-first mirrors/venue, full S1 citation, both project cards, 426-field coverage and seven-source calibration; December review |
+| D03 | Refresh both public CVs | D01; implementation instruction; D02 shared-fact coordination | DONE | D03-A–D PASS; four EN/two CN pages visually inspected; exact PDF/status/privacy/link/source/fact checks; December review |
+| D04 | Build, verify and present December candidate | D02, D03 | DONE | D04-A–C PASS; 101/101 regressions; both-locale browser/download/project-path checks; exact technical gate and repeat-build hashes; December review |
+| D05 | Publish and verify December candidate | D04; applicable release authority | IN_PROGRESS | Exact user approval recorded; candidate promoted with matching register; current main/root hosting checked; live verification pending |
 
 ## Acceptance criteria
 
@@ -1143,6 +1160,97 @@ completes at W08. Release 2 completes at W11 with its readiness/live status stat
 - L01–L07 DONE; bilingual milestone LIVE_VERIFIED. No bilingual-release dependency
   remains. U06 external indexing/profile access, W07/P08 and watcher migration
   remain separate; manual bilingual preparation reads seven sources.
+
+### 1 December 2026 — CV infrastructure comparison and publication plan
+
+- User requested identification of recent CV infrastructure changes and a plan
+  for the personal website. Planning only; previous publication instructions
+  remain attached to their completed releases.
+- D01-A: started clean at `5526853`; read both workspace instructions, current
+  plan decisions/tracker/latest session and canonical sources. Core workspace
+  root has no Git repository; the nested Chinese checkout is clean. All seven
+  pre-acceptance source snapshots match the released dataset fingerprints.
+  Six current sources changed; PROFILE is identical. English source/PDF/evidence
+  export hashes and Chinese PDF/current-QA hash match.
+- D01-B: baseline evidence/Chinese-wording/narrative comparison and publication
+  inventory review PASS. Changes concern S1's publication and bibliography, plus
+  dependent CV/provenance updates. No new degree/role/research-scope facts found.
+  Exact online date and pagination remain unverified. DOI/repository web opens
+  unavailable; DOI search returned no result. Plan cites canonical confirmation
+  and its recorded proof review, without claiming new publisher verification.
+- D01-B: read-only adapter probes reproduce `SOURCE_STATUS_CONFLICT` for the
+  exact Published online label, then `CITATION_METADATA` after in-memory label/
+  compact-author adjustment. D02 includes narrow mirror/venue/fixture support;
+  the public schema already permits the required journal-only venue.
+- D01-C: planning-document/checks validation, public-exposure review, protected
+  website/source hash comparison and `git diff --check` PASS. Evidence:
+  `2026-12-01_PUBLICATION_REFRESH_PLAN.md` and
+  `2026-12-01-publication-planning-checks.json`; private audit snapshot/diffs in
+  ignored `tmp/qa/2026-12-01-planning/` and the canonical workspace.
+- D01 DONE; D02–D05 NOT_STARTED. No canonical/content/PDF/implementation/watcher
+  changes, commit, push or deployment. New PDF rendering, full regression,
+  candidate/browser/live checks NOT RUN. After implementation is requested,
+  D02/D03 can proceed in parallel; no missing user information blocks preparation.
+  U06, W07/P08 and watcher migration remain separate.
+
+### 1 December 2026 — implemented and verified publication candidate
+
+- User accepted the plan and requested implementation with proper verification,
+  both language previews and updated CV downloads before publication. Preserved
+  planning changes and created local `content/publication-refresh-2026-12-01`.
+- D02-A–D: seven rechecked sources reproduce the public policy; S1 now published
+  first with complete current citation/DOI; both project cards revised. Only S1
+  and PROJECT-MOS2 Chinese bindings changed. Exact 426-field ownership PASS.
+  Narrow online-first adapter/fixture handling and baseline-independent tests
+  preserve status, contribution and editorial review gates.
+- D03-A–D: reviewed four-page English/two-page Chinese public derivatives, dated
+  1 December. All six pages rendered and visually inspected; embedded fonts,
+  text/status/privacy/links/bounds, source/export/shared-fact hashes and exact
+  candidate PDF checks PASS. Current canonical exports and released PDFs intact.
+- D04-A–C: full suite 101/101 PASS, zero skips; both HTML/content/XML/navigation/
+  project-path HTTP checks PASS. Both locales at 375/768/1440 px and native 200%
+  zoom, keyboard/menu/focus/history/language, reduced motion and no JS PASS.
+  Four actual desktop/mobile CV downloads and direct hashes PASS. Desktop/mobile/
+  zoomed screenshots inspected; S1 author list and Chinese wrapping are clean.
+- Restored the existing Pillow 12.3.0 pin in isolated ignored dependencies after
+  the bundled runtime changed to 13.0.0. Sandbox loopback EACCES resolved through
+  automatically approved local QA permissions. App browser connection unavailable;
+  existing isolated Chrome 158 QA passed. Initial failed attempts are recorded.
+- Candidate `ebf084e053a4f9419a74a91abcf0881e21a79531ff582e3856bba0913a5fe174`:
+  49 inputs/thirteen outputs bound; repeat build hashes identical; technical gate
+  with requireApproval:false PASS. No user approval invented. Seven declared and
+  three additional canonical source/export hashes, fifteen protected root files
+  and the published baseline preserved. Only five candidate visitor files differ.
+- External destinations: eight PASS, six INCONCLUSIVE (publisher HTTP403 and
+  LinkedIn HTTP999), zero confirmed failures. New DOI resolves to ACS but page
+  retrieval is blocked. Full accessibility audit and live verification NOT RUN.
+- Evidence: `releases/2026-12-01-publication-review.md` and checks JSON; ignored
+  `tmp/qa/2026-12-01-publication/`. Both previews and matching PDFs served locally
+  on port 4173. D01–D04 DONE; D05 waits for candidate review/publication instruction.
+  No real promotion, approval, commit, push, watcher change or deployment. U06 and
+  W07/P08 retain separate states; no technical candidate dependency remains.
+
+### 1 December 2026 — approved publication and release preparation
+
+- User accepted the two previews/CVs and explicitly instructed publication and
+  live site/language/download verification. Current authority is recorded against
+  exact candidate ebf084e0; earlier preview-only boundary is fulfilled.
+- D05-A: current seven-source/49-input/thirteen-output technical gate PASS; ten
+  canonical source/export fingerprints unchanged. GitHub main remains `5526853`;
+  existing public main/root Pages route and prior successful deployment checked.
+- Recorded the verbatim user decision in private approval state. Promoted approved
+  visitor bytes/dataset without rebuilding and copied the matching 426-field
+  ownership register. Exact hashes PASS; private rollback dry-run ROLLBACK_CHECKED.
+- Independent public-exposure, factual and PDF review PASS. Post-promotion
+  `npm run check` PASS, including seven navigation tests. Full propagation suite
+  initially found five legacy fixture assumptions (96/101); test-only fixes use
+  frozen unpublished inputs for acceptance transitions and add a published DOI
+  loss guard. Final `npm run test:propagation`: 102/102 PASS, zero skips.
+- Independent fixture-diff review PASS; all thirteen promoted visitor hashes,
+  dataset and 426-field register remain exact. Evidence: ignored
+  `tmp/qa/2026-12-01-release/` promotion, root-check and propagation records.
+  PR delivery and actual live verification follow. D05 IN_PROGRESS; no
+  LIVE_VERIFIED claim yet. Canonical sources and installed watcher unchanged.
 
 ## Reusable continuation prompt
 

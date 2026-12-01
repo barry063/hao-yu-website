@@ -5,6 +5,17 @@ Contract: [public-content.schema.json](../schemas/public-content.schema.json).
 Field register: [field-ownership.json](../schemas/field-ownership.json), 199 fields.
 Acceptance evidence: [P01–P02 report](releases/2026-10-05-p01-p02.md).
 
+1 December 2026 candidate: `content/proposals/2026-12-01.json` and its matching
+`2026-12-01-field-ownership.json` map 426 fields. Following the explicit release
+instruction, the exact reviewed dataset/register pair is promoted for publication. Stable S1 is published online in ACS Nano, with canonical
+title/authors/year/DOI and provenance at EB §§3.5,5.1. PROJECT-MOS2 references
+S1's DOI and current status in both languages. Two Chinese translation bindings
+and both independently reviewed public CVs were refreshed; seven current source
+fingerprints reproduce the reviewed policy exactly. The adapter supports explicit
+online publication without invented pagination. See the
+[December review](releases/2026-12-01-publication-review.md). Earlier coverage
+counts and baseline descriptions below remain historical records.
+
 20 October 2026 revision: the approved evidence-refresh candidate is promoted
 locally for PR delivery. The 199-field shape is unchanged; the field register
 now reflects updated EB locators and applicant-confirmed microscopy/mentoring

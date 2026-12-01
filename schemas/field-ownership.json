@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "reviewed": "2026-11-17",
-  "note": "Proposed bilingual field coverage; promote with matching dataset. English and Chinese public PDFs are independently reviewed derivatives; language-specific coverage may differ. Locale text is bound to shared factual records.",
+  "reviewed": "2026-12-01",
+  "note": "December publication refresh proposal; promote this register with its matching dataset. S1 is published online; both public PDFs and affected Chinese text have separate renewed review.",
   "fields": [
     {
       "id": "release_date",
@@ -328,6 +328,146 @@
     {
       "id": "GROUP.url",
       "owner": "EB §§1.1,2.1",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "S1.kind",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1; applicant-confirmed online publication; title/authors/DOI checked against publisher proof",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "S1.status",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1; applicant-confirmed online publication; title/authors/DOI checked against publisher proof",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "S1.title",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1; applicant-confirmed online publication; title/authors/DOI checked against publisher proof",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "S1.year",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1; applicant-confirmed online publication; title/authors/DOI checked against publisher proof",
+      "type": "number",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "S1.authors",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1; applicant-confirmed online publication; title/authors/DOI checked against publisher proof",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "S1.venue",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1; applicant-confirmed online publication; title/authors/DOI checked against publisher proof",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "S1.contribution",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1; applicant-confirmed online publication; title/authors/DOI checked against publisher proof",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "S1.links.0.label",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1; applicant-confirmed online publication; title/authors/DOI checked against publisher proof",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "S1.links.0.url",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1; applicant-confirmed online publication; title/authors/DOI checked against publisher proof",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "S1.cv_authors",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1; applicant-confirmed online publication; title/authors/DOI checked against publisher proof",
       "type": "string",
       "evidence_status": "APPLICANT_CONFIRMED",
       "visibility": "PUBLIC",
@@ -918,118 +1058,6 @@
       "owner": "EB §5.1; PUB J4",
       "type": "string",
       "evidence_status": "VERIFIED",
-      "visibility": "PUBLIC",
-      "mode": "SHARED",
-      "outputs": [
-        "index.html",
-        "zh/index.html",
-        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
-        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
-      ]
-    },
-    {
-      "id": "S1.kind",
-      "owner": "EB §§3.5,5.2; PUB S1",
-      "type": "string",
-      "evidence_status": "APPLICANT_CONFIRMED",
-      "visibility": "PUBLIC",
-      "mode": "SHARED",
-      "outputs": [
-        "index.html",
-        "zh/index.html",
-        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
-        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
-      ]
-    },
-    {
-      "id": "S1.status",
-      "owner": "EB §§3.5,5.2; PUB S1",
-      "type": "string",
-      "evidence_status": "APPLICANT_CONFIRMED",
-      "visibility": "PUBLIC",
-      "mode": "SHARED",
-      "outputs": [
-        "index.html",
-        "zh/index.html",
-        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
-        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
-      ]
-    },
-    {
-      "id": "S1.title",
-      "owner": "EB §§3.5,5.2; PUB S1",
-      "type": "string",
-      "evidence_status": "APPLICANT_CONFIRMED",
-      "visibility": "PUBLIC",
-      "mode": "SHARED",
-      "outputs": [
-        "index.html",
-        "zh/index.html",
-        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
-        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
-      ]
-    },
-    {
-      "id": "S1.year",
-      "owner": "EB §§3.5,5.2; PUB S1",
-      "type": "null",
-      "evidence_status": "APPLICANT_CONFIRMED",
-      "visibility": "PUBLIC",
-      "mode": "SHARED",
-      "outputs": [
-        "index.html",
-        "zh/index.html",
-        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
-        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
-      ]
-    },
-    {
-      "id": "S1.authors",
-      "owner": "EB §§3.5,5.2; PUB S1",
-      "type": "null",
-      "evidence_status": "APPLICANT_CONFIRMED",
-      "visibility": "PUBLIC",
-      "mode": "SHARED",
-      "outputs": [
-        "index.html",
-        "zh/index.html",
-        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
-        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
-      ]
-    },
-    {
-      "id": "S1.venue",
-      "owner": "EB §§3.5,5.2; PUB S1",
-      "type": "null",
-      "evidence_status": "APPLICANT_CONFIRMED",
-      "visibility": "PUBLIC",
-      "mode": "SHARED",
-      "outputs": [
-        "index.html",
-        "zh/index.html",
-        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
-        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
-      ]
-    },
-    {
-      "id": "S1.contribution",
-      "owner": "EB §§3.5,5.2; PUB S1",
-      "type": "string",
-      "evidence_status": "APPLICANT_CONFIRMED",
-      "visibility": "PUBLIC",
-      "mode": "SHARED",
-      "outputs": [
-        "index.html",
-        "zh/index.html",
-        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
-        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
-      ]
-    },
-    {
-      "id": "S1.cv_authors",
-      "owner": "EB §§3.5,5.2; PUB S1",
-      "type": "null",
-      "evidence_status": "APPLICANT_CONFIRMED",
       "visibility": "PUBLIC",
       "mode": "SHARED",
       "outputs": [
@@ -2539,7 +2567,7 @@
     },
     {
       "id": "PROJECT-MOS2.destination",
-      "owner": "EB §§3.5,5.2; PUB S1",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1",
       "type": "string",
       "evidence_status": "APPLICANT_CONFIRMED",
       "visibility": "PUBLIC",
@@ -2553,7 +2581,7 @@
     },
     {
       "id": "PROJECT-MOS2.title",
-      "owner": "EB §§3.5,5.2; PUB S1",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1",
       "type": "string",
       "evidence_status": "APPLICANT_CONFIRMED",
       "visibility": "PUBLIC",
@@ -2567,7 +2595,7 @@
     },
     {
       "id": "PROJECT-MOS2.dates",
-      "owner": "EB §§3.5,5.2; PUB S1",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1",
       "type": "string",
       "evidence_status": "APPLICANT_CONFIRMED",
       "visibility": "PUBLIC",
@@ -2581,7 +2609,7 @@
     },
     {
       "id": "PROJECT-MOS2.text.0",
-      "owner": "EB §§3.5,5.2; PUB S1",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1",
       "type": "string",
       "evidence_status": "APPLICANT_CONFIRMED",
       "visibility": "PUBLIC",
@@ -2595,7 +2623,7 @@
     },
     {
       "id": "PROJECT-MOS2.text.1",
-      "owner": "EB §§3.5,5.2; PUB S1",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1",
       "type": "string",
       "evidence_status": "APPLICANT_CONFIRMED",
       "visibility": "PUBLIC",
@@ -2609,7 +2637,7 @@
     },
     {
       "id": "PROJECT-MOS2.text.2",
-      "owner": "EB §§3.5,5.2; PUB S1",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1",
       "type": "string",
       "evidence_status": "APPLICANT_CONFIRMED",
       "visibility": "PUBLIC",
@@ -2622,8 +2650,36 @@
       ]
     },
     {
+      "id": "PROJECT-MOS2.links.0.label",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "EDITORIAL",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "PROJECT-MOS2.links.0.output_link_index",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1",
+      "type": "number",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "EDITORIAL",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
       "id": "PROJECT-MOS2.output_id",
-      "owner": "EB §§3.5,5.2; PUB S1",
+      "owner": "EB §§3.5,5.1; PUB/CONTRIB S1",
       "type": "string",
       "evidence_status": "APPLICANT_CONFIRMED",
       "visibility": "PUBLIC",
@@ -4064,6 +4120,18 @@
       ]
     },
     {
+      "id": "localisation.records.11.fields.link_labels.0",
+      "owner": "Reviewed Chinese public presentation; shared record and CN_CV/CN_WORDING bindings",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "EDITORIAL",
+      "outputs": [
+        "zh/index.html",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
       "id": "localisation.records.12.source_sha256",
       "owner": "Reviewed Chinese public presentation; shared record and CN_CV/CN_WORDING bindings",
       "type": "string",
@@ -5097,6 +5165,18 @@
     },
     {
       "id": "localisation.records.31.fields.text.2",
+      "owner": "Reviewed Chinese public presentation; shared record and CN_CV/CN_WORDING bindings",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "EDITORIAL",
+      "outputs": [
+        "zh/index.html",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "localisation.records.31.fields.link_labels.0",
       "owner": "Reviewed Chinese public presentation; shared record and CN_CV/CN_WORDING bindings",
       "type": "string",
       "evidence_status": "APPLICANT_CONFIRMED",

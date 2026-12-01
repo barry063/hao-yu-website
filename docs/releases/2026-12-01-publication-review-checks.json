@@ -1,0 +1,541 @@
+{
+  "date": "2026-12-01",
+  "tasks": [
+    "D02",
+    "D03",
+    "D04"
+  ],
+  "milestone": "READY_TO_PUBLISH",
+  "workflow_state": "READY_FOR_REVIEW",
+  "candidate": "ebf084e053a4f9419a74a91abcf0881e21a79531ff582e3856bba0913a5fe174",
+  "branch": "content/publication-refresh-2026-12-01",
+  "baseline_commit": "5526853f75aa022eaddca3912aad72ab44b8510e",
+  "authority": "Local implementation, verification and both language previews/CVs before publication; no release approval recorded",
+  "sources": [
+    {
+      "id": "EB",
+      "path": "1 Master Academic CV/Evidence_Bank.md",
+      "sha256": "033ba4f9090d9fa098cc071e789a5c5d364ee0813e2462ee097ac29d9635e45f"
+    },
+    {
+      "id": "PUB",
+      "path": "4 Publication list/Master_Publication_List.md",
+      "sha256": "b4ad2070fe36ec400b2077b953bfa963c1c449c49858cbba837c2c18a5ea8e45"
+    },
+    {
+      "id": "CONTRIB",
+      "path": "4 Publication list/Publication_Contributions.json",
+      "sha256": "0eb6bf86625f82ee2ae44158c96d246e174d1a87dc1059e008fb71c05e2964c5"
+    },
+    {
+      "id": "PROFILE",
+      "path": "3 Research Profile/Hao_Yu_Application_Evidence_Wording.md",
+      "sha256": "983c142838d4edb700b89e6b7980203b49fd748df5ef5bd78cc035fc077eb51a"
+    },
+    {
+      "id": "EXPORT",
+      "path": "1 Master Academic CV/Current_Export_Record.json",
+      "sha256": "eff3a463462bc534676817a09de0a1a88fd9830d24d0436b37b551ed18bf07dc"
+    },
+    {
+      "id": "CN_CV",
+      "path": "9 Chinese CV/hao_CN_CV/resume.tex",
+      "sha256": "e852fdb22194eafdb8b268cd809cd0b51d44141dfef4ece7f6292fe173ac5c2e"
+    },
+    {
+      "id": "CN_WORDING",
+      "path": "9 Chinese CV/Chinese_Application_Evidence_Wording.md",
+      "sha256": "c3800c77bc43f1f1857181535c228829960f75be467cf3e5699e4f144e207b7e"
+    }
+  ],
+  "public_field_coverage": 426,
+  "reviewed_translation_ids": [
+    "S1",
+    "PROJECT-MOS2"
+  ],
+  "cv_documents": {
+    "cv_document": {
+      "file": "build-resources/public-cv/2026-12-01/Hao_Yu_CV.pdf",
+      "sha256": "bcfa64686d35d3d8c10dac3c707aeb1c9ae9250d29a53d51c5cf661fe71e6c80",
+      "date": "2026-12-01",
+      "pages": 4,
+      "source_tex_sha256": "253c809687b4b8d22658698213750689a62fc58f79a8528013c964721f3ba734",
+      "source_pdf_sha256": "3b123d53e90ed4688019b22f44a6949a2f8343e9a68e161666fde7e41e9e000b",
+      "export_sha256": "eff3a463462bc534676817a09de0a1a88fd9830d24d0436b37b551ed18bf07dc",
+      "facts_sha256": "176fbc7e3d2dcf57554ab02de66476be1a1b2c13ff4eb734467c5c997d083644"
+    },
+    "cv_document_zh": {
+      "file": "build-resources/public-cv/2026-12-01/Hao_Yu_CV_CN.pdf",
+      "sha256": "4d1c3760f7255f0cad89e73fbbe9b3f7176428593b4878829adf9b3001c239e1",
+      "date": "2026-12-01",
+      "pages": 2,
+      "source_tex_sha256": "e852fdb22194eafdb8b268cd809cd0b51d44141dfef4ece7f6292fe173ac5c2e",
+      "source_pdf_sha256": "0a03d02da7b1108957eced7381b52a7f4922f986517d3dcf979937ea1a95790c",
+      "export_sha256": "e852fdb22194eafdb8b268cd809cd0b51d44141dfef4ece7f6292fe173ac5c2e",
+      "facts_sha256": "176fbc7e3d2dcf57554ab02de66476be1a1b2c13ff4eb734467c5c997d083644",
+      "selected_output_ids": [
+        "J1",
+        "J2",
+        "J3",
+        "P1",
+        "S1",
+        "S2",
+        "SW1"
+      ],
+      "selected_link_ids": [
+        "LINKEDIN",
+        "SCHOLAR",
+        "GITHUB"
+      ]
+    }
+  },
+  "pdf_visual_review": {
+    "en": {
+      "result": "PASS",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "render": "Poppler pdftoppm -r 110 -png Hao_Yu_CV.pdf page",
+      "inspection": "All four final page PNGs inspected; clear headings, no clipping/overlap/missing glyphs; correct S1 published placement, contribution and DOI; footers and page numbering correct"
+    },
+    "zh": {
+      "result": "PASS",
+      "pages": [
+        1,
+        2
+      ],
+      "method": "pdftoppm -r 110 -png resume.pdf page",
+      "inspection": "PASS: both full-page PNGs inspected; no clipping/overlap/missing glyphs; correct title, scientific notation, portrait, footers and S1 DOI/status"
+    }
+  },
+  "pdf_checks": {
+    "en": {
+      "two_pass_pdflatex": "PASS",
+      "latex_warnings": 0,
+      "missing_characters": 0,
+      "over_underfull_boxes": 0,
+      "all_fonts_embedded": true,
+      "font_count": 5,
+      "pdf_metadata": "PASS",
+      "s1_published_once_with_correct_title_authors_doi": "PASS",
+      "s1_stale_status_absent": "PASS",
+      "s2_submitted_p1_preparation": "PASS",
+      "degree_pending": "PASS",
+      "public_privacy": "PASS",
+      "page_bounds": "PASS",
+      "public_link_set": "Prior reviewed set plus ACS DOI only",
+      "source_preservation": "PASS",
+      "prior_public_pdf_preserved": "PASS",
+      "unchanged_pages_1_4_except_update_date": "PASS",
+      "page_3_only_s1_status_and_update_date_changed": "PASS"
+    },
+    "zh": {
+      "standard_validator": "PASS",
+      "fonts": {
+        "count": 11,
+        "all_embedded": true,
+        "limitation": "Two Adobe CJK fonts have no ToUnicode map; Poppler extraction plus visual inspection verified"
+      },
+      "text_status_privacy": "PASS: Poppler text extraction; S1 title once before unpublished heading, published online/2026/DOI; P1 in preparation and S2 submitted; pending degree; no stale S1 status, private contact/reference or application framing",
+      "bounds": "PASS: all extracted words inside existing Chinese public-CV margins and footer limits",
+      "links": "PASS: Chinese homepage, DOI and public email; English homepage absent"
+    }
+  },
+  "candidate_checks": [
+    {
+      "id": "HTML_CONTENT_NAVIGATION_HTTP",
+      "result": "PASS"
+    },
+    {
+      "id": "PUBLIC_PDF",
+      "result": "PASS"
+    },
+    {
+      "id": "PUBLIC_PDF_ZH",
+      "result": "PASS"
+    },
+    {
+      "id": "BROWSER_KEYBOARD_ZOOM_MOTION",
+      "result": "PASS",
+      "evidence": {
+        "browser": "158.0.8127.38",
+        "locales": {
+          "en": {
+            "browser": "158.0.8127.38",
+            "checks": [
+              {
+                "width": 375,
+                "result": "PASS",
+                "keyboard": "PASS",
+                "reduced_motion": "PASS",
+                "language_switch": "PASS",
+                "cv_download": "PASS",
+                "refresh_history": "PASS"
+              },
+              {
+                "width": 768,
+                "result": "PASS",
+                "keyboard": "PASS",
+                "reduced_motion": "PASS",
+                "language_switch": "PASS",
+                "cv_download": "PASS",
+                "refresh_history": "PASS"
+              },
+              {
+                "width": 1440,
+                "result": "PASS",
+                "keyboard": "PASS",
+                "reduced_motion": "PASS",
+                "language_switch": "PASS",
+                "cv_download": "PASS",
+                "refresh_history": "PASS"
+              },
+              {
+                "width": 1440,
+                "zoom_200_percent": "PASS",
+                "result": "PASS",
+                "keyboard": "PASS",
+                "reduced_motion": "PASS",
+                "anchors": "PASS",
+                "dimensions": {
+                  "inner": 711,
+                  "outer": 1440,
+                  "dpr": 2,
+                  "cssZoom": "1",
+                  "overflow": false
+                },
+                "capture_method": "Physical viewport via CDP after keyboard navigation and paint; CSS zoom remains 1"
+              }
+            ],
+            "no_js": "PASS",
+            "full_accessibility_audit": "NOT RUN"
+          },
+          "zh": {
+            "browser": "158.0.8127.38",
+            "checks": [
+              {
+                "width": 375,
+                "result": "PASS",
+                "keyboard": "PASS",
+                "reduced_motion": "PASS",
+                "language_switch": "PASS",
+                "cv_download": "PASS",
+                "refresh_history": "PASS"
+              },
+              {
+                "width": 768,
+                "result": "PASS",
+                "keyboard": "PASS",
+                "reduced_motion": "PASS",
+                "language_switch": "PASS",
+                "cv_download": "PASS",
+                "refresh_history": "PASS"
+              },
+              {
+                "width": 1440,
+                "result": "PASS",
+                "keyboard": "PASS",
+                "reduced_motion": "PASS",
+                "language_switch": "PASS",
+                "cv_download": "PASS",
+                "refresh_history": "PASS"
+              },
+              {
+                "width": 1440,
+                "zoom_200_percent": "PASS",
+                "result": "PASS",
+                "keyboard": "PASS",
+                "reduced_motion": "PASS",
+                "anchors": "PASS",
+                "dimensions": {
+                  "inner": 711,
+                  "outer": 1440,
+                  "dpr": 2,
+                  "cssZoom": "1",
+                  "overflow": false
+                },
+                "capture_method": "Physical viewport via CDP after keyboard navigation and paint; CSS zoom remains 1"
+              }
+            ],
+            "no_js": "PASS",
+            "full_accessibility_audit": "NOT RUN"
+          }
+        },
+        "result": "PASS",
+        "full_accessibility_audit": "NOT RUN"
+      }
+    }
+  ],
+  "integrity": {
+    "date": "2026-12-01",
+    "candidate": "ebf084e053a4f9419a74a91abcf0881e21a79531ff582e3856bba0913a5fe174",
+    "technical_gate_without_approval": "PASS",
+    "approval_record_exists": false,
+    "sources_preserved": 7,
+    "additional_source_exports_preserved": 3,
+    "protected_released_files_preserved": 15,
+    "published_baseline_preserved": true,
+    "candidate_input_count": 49,
+    "visitor_output_count": 13,
+    "candidate_outputs": {
+      ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "index.html": "08d9e6eaa7eac9faeb8b3af19860c6c1a9bf8bd2f6294bb21a590895bf63d80f",
+      "styles.css": "9569ccd9ef225e69c42dec30a3852262969a404b8f9c0992ce66a7543d15ab99",
+      "script.js": "8f5c847240be96e67df752413da689eb928e97fc9607df09933518f8307d765e",
+      "favicon.svg": "0ed347d5da206ffa193f82c372d6e9abc5d2be1813744cbbfa0211da4e17bd37",
+      "robots.txt": "5f76f3d777d3616e02b73917ce737d9f130097ef96be6deeb6aa9c11f5c9eb38",
+      "sitemap.xml": "e976f27d44d868e02a45b69674d125153657157b46c0f59261f92527ee441e74",
+      "assets/Hao_Yu_CV.pdf": "bcfa64686d35d3d8c10dac3c707aeb1c9ae9250d29a53d51c5cf661fe71e6c80",
+      "assets/hao-yu-portrait.jpg": "46303d6d9724e6a39504ec0d3cf4a1333e5bc2d6a98d7ae527c4bc0d25326280",
+      "assets/og-image.png": "19d42cc64c0751580ad51c7b0b2d9e846701010524d097918ffb401837dd0801",
+      "zh/index.html": "e01de772c1477095767e70ad94ddc9f1d52e73b062c78ef16518c804d93198c7",
+      "assets/Hao_Yu_CV_CN.pdf": "4d1c3760f7255f0cad89e73fbbe9b3f7176428593b4878829adf9b3001c239e1",
+      "assets/og-image-zh.png": "e58f259bca085cf4467deeb2061f292afdf51d9b598c55774acd0e9c6cc63c2e"
+    },
+    "changed_visitor_outputs": [
+      "index.html",
+      "sitemap.xml",
+      "assets/Hao_Yu_CV.pdf",
+      "zh/index.html",
+      "assets/Hao_Yu_CV_CN.pdf"
+    ],
+    "repeat_build_all_hashes_identical": true,
+    "proposed_ownership_sha256": "53075b7fbd36df50fba4f26b23c81c5ba297a650358c024227ef1b1cd7a185b2",
+    "tests": {
+      "total": 101,
+      "passed": 101,
+      "failed": 0,
+      "skipped": 0
+    },
+    "external_links": {
+      "passed": 8,
+      "inconclusive": 6,
+      "failed": 0
+    },
+    "preview": "PASS; both URLs match candidate; four actual desktop/mobile downloads match reviewed hashes",
+    "result": "PASS"
+  },
+  "actual_download_checks": {
+    "candidate": "ebf084e053a4f9419a74a91abcf0881e21a79531ff582e3856bba0913a5fe174",
+    "result": "PASS",
+    "base": "http://127.0.0.1:4173/hao-yu-website/",
+    "results": [
+      {
+        "locale": "en",
+        "width": 1440,
+        "page_http": 200,
+        "page_matches_candidate": true,
+        "matching_pdf_links": 2,
+        "actual_download": "PASS",
+        "filename": "Hao_Yu_CV.pdf",
+        "sha256": "bcfa64686d35d3d8c10dac3c707aeb1c9ae9250d29a53d51c5cf661fe71e6c80",
+        "language_switch_at_cv": "PASS"
+      },
+      {
+        "locale": "en",
+        "width": 375,
+        "page_http": 200,
+        "page_matches_candidate": true,
+        "matching_pdf_links": 2,
+        "actual_download": "PASS",
+        "filename": "Hao_Yu_CV.pdf",
+        "sha256": "bcfa64686d35d3d8c10dac3c707aeb1c9ae9250d29a53d51c5cf661fe71e6c80",
+        "language_switch_at_cv": "PASS"
+      },
+      {
+        "locale": "zh",
+        "width": 1440,
+        "page_http": 200,
+        "page_matches_candidate": true,
+        "matching_pdf_links": 2,
+        "actual_download": "PASS",
+        "filename": "Hao_Yu_CV_CN.pdf",
+        "sha256": "4d1c3760f7255f0cad89e73fbbe9b3f7176428593b4878829adf9b3001c239e1",
+        "language_switch_at_cv": "PASS"
+      },
+      {
+        "locale": "zh",
+        "width": 375,
+        "page_http": 200,
+        "page_matches_candidate": true,
+        "matching_pdf_links": 2,
+        "actual_download": "PASS",
+        "filename": "Hao_Yu_CV_CN.pdf",
+        "sha256": "4d1c3760f7255f0cad89e73fbbe9b3f7176428593b4878829adf9b3001c239e1",
+        "language_switch_at_cv": "PASS"
+      }
+    ]
+  },
+  "external_links": [
+    {
+      "url": "https://www.linkedin.com/in/hao-yu-barry",
+      "status": 999,
+      "destination": "https://www.linkedin.com/in/hao-yu-barry",
+      "result": "INCONCLUSIVE"
+    },
+    {
+      "url": "https://scholar.google.com/citations?user=XgJBN04AAAAJ&hl=en",
+      "status": 200,
+      "destination": "https://scholar.google.com/citations?user=XgJBN04AAAAJ&hl=en",
+      "result": "PASS"
+    },
+    {
+      "url": "https://orcid.org/0000-0003-1722-7909",
+      "status": 200,
+      "destination": "https://orcid.org/0000-0003-1722-7909",
+      "result": "PASS"
+    },
+    {
+      "url": "https://github.com/barry063",
+      "status": 200,
+      "destination": "https://github.com/barry063",
+      "result": "PASS"
+    },
+    {
+      "url": "https://www.eng.cam.ac.uk/profiles/hy377",
+      "status": 200,
+      "destination": "https://www.eng.cam.ac.uk/profiles/hy377",
+      "result": "PASS"
+    },
+    {
+      "url": "https://hofmann-group.eng.cam.ac.uk/",
+      "status": 200,
+      "destination": "https://hofmann-group.eng.cam.ac.uk/",
+      "result": "PASS"
+    },
+    {
+      "url": "https://doi.org/10.1039/D5NR01458A",
+      "status": 403,
+      "destination": "https://pubs.rsc.org/nr/article/17/36/21070-21082/901141",
+      "result": "INCONCLUSIVE"
+    },
+    {
+      "url": "https://doi.org/10.1021/acsnano.6c13090",
+      "status": 403,
+      "destination": "https://pubs.acs.org/ancac3/article/doi/10.1021/acsnano.6c13090/5479064/Closed-Loop-Crystal-Layer-Writing-of-Atomically",
+      "result": "INCONCLUSIVE"
+    },
+    {
+      "url": "https://github.com/barry063/RamanPL_2D",
+      "status": 200,
+      "destination": "https://github.com/barry063/RamanPL_2D",
+      "result": "PASS"
+    },
+    {
+      "url": "https://doi.org/10.1021/acs.nanolett.3c00220",
+      "status": 403,
+      "destination": "https://pubs.acs.org/doi/10.1021/acs.nanolett.3c00220",
+      "result": "INCONCLUSIVE"
+    },
+    {
+      "url": "https://doi.org/10.1021/acs.nanolett.4c03363",
+      "status": 403,
+      "destination": "https://pubs.acs.org/doi/10.1021/acs.nanolett.4c03363",
+      "result": "INCONCLUSIVE"
+    },
+    {
+      "url": "https://doi.org/10.1021/acsanm.5c00308",
+      "status": 403,
+      "destination": "https://pubs.acs.org/doi/10.1021/acsanm.5c00308",
+      "result": "INCONCLUSIVE"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.chemosphere.2022.136547",
+      "status": 200,
+      "destination": "https://linkinghub.elsevier.com/retrieve/pii/S0045653522030405",
+      "result": "PASS"
+    },
+    {
+      "url": "https://github.com/barry063/hao-yu-website",
+      "status": 200,
+      "destination": "https://github.com/barry063/hao-yu-website",
+      "result": "PASS"
+    }
+  ],
+  "visual_page_review": {
+    "en": "PASS: desktop/mobile/200% S1 citation and author list wrap cleanly; hero and count correct",
+    "zh": "PASS: natural wording, desktop/mobile/200% S1 citation and author list wrap cleanly; hero and count correct"
+  },
+  "acceptance": [
+    {
+      "ids": [
+        "D02-A"
+      ],
+      "result": "PASS",
+      "method": "13/13 adapter and online-publication tests, then full 101/101 suite",
+      "evidence": "tests/propagation/online-publication.test.mjs; ignored adapter and propagation logs"
+    },
+    {
+      "ids": [
+        "D02-B",
+        "D02-C",
+        "D02-D"
+      ],
+      "result": "PASS",
+      "method": "Current-source calibration equality; public schema; exact 426-field ownership; unchanged other records; two renewed translations; isolated seven-source state",
+      "evidence": "content/proposals/2026-12-01.json and companion register; proposal/content/calibration checks"
+    },
+    {
+      "ids": [
+        "D03-A",
+        "D03-B",
+        "D03-C",
+        "D03-D"
+      ],
+      "result": "PASS",
+      "method": "Two-pass TeX builds; six page renders and inspections; text/status/privacy/fonts/link/bounds checks; final per-locale validator and source/fact hashes",
+      "evidence": "Dated public PDFs; per-locale ignored descriptors/QA; candidate checks"
+    },
+    {
+      "ids": [
+        "D04-A"
+      ],
+      "result": "PASS",
+      "method": "npm run test:propagation: 101/101, zero skips; immutable candidate checks; repeat actual candidate build: all 13 hashes identical",
+      "evidence": "propagation.log; preparation.json; integrity.json"
+    },
+    {
+      "ids": [
+        "D04-B"
+      ],
+      "result": "PASS",
+      "method": "Both locales at 375/768/1440 and native200%; keyboard/skip/menu/focus/language/history/no-JS/reduced-motion; four actual browser PDF downloads and direct-byte comparisons",
+      "evidence": "Exact candidate browser.json/screenshots; preview-checks.json"
+    },
+    {
+      "ids": [
+        "D04-C"
+      ],
+      "result": "PASS",
+      "method": "Exact technical gate without approval; source/input/runtime/policy/published-baseline preservation; public exposure review; git diff --check; both previews and PDFs served",
+      "evidence": "integrity.json; final diff review; companion review report"
+    }
+  ],
+  "resolved_environment_issues": [
+    "Bundled Pillow 13.0.0 rejected by project 12.3.0 pin; isolated existing-pin install restored successful builds without changing shared environment or project requirements",
+    "Sandbox loopback EACCES caused initial HTTP validation failure; same checks passed with automatically approved local QA runtime permissions",
+    "App browser native connection unavailable; existing isolated fresh-profile Chrome QA used successfully",
+    "Initial affected legacy suite 6/8 then 7/8 as environment was repaired; final full suite 101/101 passes"
+  ],
+  "not_run": [
+    "Full accessibility audit",
+    "Live-site verification",
+    "Publication"
+  ],
+  "untouched": [
+    "Canonical sources and exports",
+    "Released root dataset and ownership register",
+    "Released visitor files",
+    "Installed watcher"
+  ],
+  "next_task": {
+    "id": "D05",
+    "state": "NOT_STARTED",
+    "dependency": "User review/publication instruction for this exact candidate; no technical candidate blocker"
+  },
+  "review_report": "2026-12-01-publication-review.md",
+  "private_evidence": "Ignored tmp/qa/2026-12-01-publication/ and exact candidate QA storage"
+}

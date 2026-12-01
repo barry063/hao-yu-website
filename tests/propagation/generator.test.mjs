@@ -9,10 +9,13 @@ import { renderSite } from '../../scripts/render-site.mjs';
 import { buildSite, outputDirectory, hash } from '../../scripts/build-site.mjs';
 
 test('status is shared by project wording, output grouping and normalised CV data', () => {
-  const data=loadEnglishFixture(); data.outputs.find(o=>o.id==='S1').status='ACCEPTED';
+  // Exercise a genuine unpublished-to-accepted scenario, not a published downgrade.
+  const data=loadEnglishFixture(path.join(ROOT,'content/proposals/2026-11-17.json'));
+  data.outputs.find(o=>o.id==='S1').status='ACCEPTED';
   data.outputs.find(o=>o.id==='P1').status='UNDER_REVIEW';
   const n=normalise(data), html=renderSite(data);
-  assert.ok(html.includes('The co-authored manuscript is accepted.'));
+  const project=html.match(/<article class="project-card" data-record="PROJECT-MOS2">([\s\S]*?)<\/article>/)[1];
+  assert.match(project,/\baccepted\b/);assert.doesNotMatch(project,/\{\{/);
   assert.ok(html.includes('a first-author manuscript is under review.'));
   assert.ok(html.includes('>Accepted</h3>')); assert.ok(html.includes('>Under review</h3>'));
   assert.equal(n.records.find(r=>r.id==='S1').dates,'Accepted');
@@ -30,10 +33,11 @@ test('links follow output IDs and shared contact fields reach real dependent out
   assert.ok(n.records.find(r=>r.id==='PROJECT-CSS').links[0].url.endsWith('/synthetic'));
 });
 test('output additions change count and deletion preserves remaining stable IDs', () => {
-  const data=loadEnglishFixture(), copy=structuredClone(data.outputs[0]);copy.id='J5';data.outputs.push(copy);
-  assert.ok(renderSite(data).includes('Published journal articles <span>5</span>'));
+  const data=loadEnglishFixture(),count=data.outputs.filter(o=>o.selected&&o.status==='PUBLISHED').length;
+  const copy=structuredClone(data.outputs.find(o=>o.selected&&o.status==='PUBLISHED'));copy.id='J5';data.outputs.push(copy);
+  assert.ok(renderSite(data).includes(`Published journal articles <span>${count+1}</span>`));
   data.outputs=data.outputs.filter(o=>o.id!=='J2');
-  assert.ok(renderSite(data).includes('Published journal articles <span>4</span>'));
+  assert.ok(renderSite(data).includes(`Published journal articles <span>${count}</span>`));
   assert.ok(!renderSite(data).includes('data-record="J2"'));
 });
 test('unsafe URLs, duplicates, missing required records, references and clearance are refused', () => {
@@ -102,7 +106,8 @@ test('two complete builds, including regenerated social cards and PDFs, have ide
     const a=buildSite({out:path.join(work,'a')}),b=buildSite({out:path.join(work,'b')});
     assert.deepEqual(a.hashes,b.hashes);assert.equal(a.social_card,'REUSED');
     assert.throws(()=>buildSite({out:path.join(work,'a')}));
-    const data=loadEnglishFixture();data.presentation.social.topic='Synthetic spectroscopy test';
+    const data=loadEnglishFixture(path.join(ROOT,'content/proposals/2026-11-17.json'));
+    data.presentation.social.topic='Synthetic spectroscopy test';
     // This fixture exercises generated-PDF propagation, not a frozen reviewed PDF.
     delete data.presentation.cv_document;
     data.outputs.find(o=>o.id==='S1').status='ACCEPTED';
@@ -113,8 +118,8 @@ test('two complete builds, including regenerated social cards and PDFs, have ide
     assert.deepEqual(c.hashes,d.hashes);assert.equal(c.social_card,'GENERATED');
     assert.notEqual(c.hashes['assets/og-image.png'],a.hashes['assets/og-image.png']);
     const pdfCheck=spawnSync(process.env.SITE_PYTHON,['-c',
-      "import pdfplumber,sys; p=pdfplumber.open(sys.argv[1]); t=' '.join(' '.join(x.extract_text().split()) for x in p.pages); assert 'Accepted: Closed-loop' in t; assert 'example@example.org' in t; assert 'a first-author manuscript is under review.' in t; assert 'Under review: Resolving source' in t; assert 'In preparation:' not in t",
-      path.join(work,'c/assets/Hao_Yu_CV.pdf')],{encoding:'utf8'});
+      "import pdfplumber,sys; p=pdfplumber.open(sys.argv[1]); t=' '.join(' '.join(x.extract_text().split()) for x in p.pages); assert 'Accepted: '+' '.join(sys.argv[2].split()) in t; assert 'example@example.org' in t; assert 'a first-author manuscript is under review.' in t; assert 'Under review: Resolving source' in t; assert 'In preparation:' not in t",
+      path.join(work,'c/assets/Hao_Yu_CV.pdf'),data.outputs.find(o=>o.id==='S1').title],{encoding:'utf8'});
     assert.equal(pdfCheck.status,0,'Actual PDF status/contact propagation failed');
     assert.deepEqual(before,Object.fromEntries(Object.keys(before).map(f=>[f,hash(fs.readFileSync(path.join(ROOT,f)))])));
   } finally {
