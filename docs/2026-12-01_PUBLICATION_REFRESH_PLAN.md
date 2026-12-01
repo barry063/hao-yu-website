@@ -1,10 +1,12 @@
 # December publication refresh plan
 
-Date: 1 December 2026. Milestone: `APPROVED_FOR_PUBLICATION`.
-D01–D04 DONE; D05 IN_PROGRESS. The user accepted both previews and public CVs
-and explicitly instructed publication and live language/download verification.
+Date: 1 December 2026. Milestone: `LIVE_VERIFIED`.
+D01–D05 DONE. The user accepted both previews and public CVs and explicitly
+instructed publication and live language/download verification; all are complete.
 See [the candidate review](releases/2026-12-01-publication-review.md) and
-[checks](releases/2026-12-01-publication-review-checks.json).
+[checks](releases/2026-12-01-publication-review-checks.json), followed by the
+[deployment report](releases/2026-12-01-publication-deployment.md) and
+[live checks](releases/2026-12-01-publication-deployment-checks.json).
 Baseline: website commit `5526853f75aa022eaddca3912aad72ab44b8510e`,
 with the bilingual content released on 17 November.
 
@@ -113,7 +115,7 @@ changed source wording and Chinese derivatives.
 | D02 — Support online-first records and prepare bilingual content | D01; instruction to implement | DONE | Adapter/fixture support; dated public proposal and ownership register |
 | D03 — Refresh both public CVs | D01; instruction to implement; shared facts coordinated with D02 | DONE | Independently reviewed English and Chinese public PDFs and provenance |
 | D04 — Build, verify and present candidate | D02, D03 | DONE | Both previews/CVs, verification report and exact candidate hash |
-| D05 — Publish and verify live | D04; publication instruction for the reviewed candidate | IN_PROGRESS | Verified bilingual deployment and final progress record |
+| D05 — Publish and verify live | D04; publication instruction for the reviewed candidate | DONE | PR #8/Pages run 46708157338; LIVE_VERIFIED; both languages and four actual matching CV downloads PASS; deployment report/checks |
 
 ### D01 — Evidence comparison and planning
 
@@ -181,15 +183,15 @@ verification are `NOT RUN` for this planning task.
 
 ### D05 — Publication and live verification
 
-- [ ] **D05-A:** On applicable release instruction, approve the exact reviewed
+- [x] **D05-A:** On applicable release instruction, approve the exact reviewed
   candidate, recheck inputs/hosting and deliver through the existing GitHub Pages
   main/root route using the established promotion/PR/deployment workflow. Promote
   the matching reviewed ownership register separately and validate the pair;
   the `promote` command copies visitor files and dataset, not that register.
-- [ ] **D05-B:** Verify the deployed revision, both pages, language switch,
+- [x] **D05-B:** Verify the deployed revision, both pages, language switch,
   metadata/assets and actual PDF download hashes; check the new DOI destination
   separately and record retrieval limits honestly.
-- [ ] **D05-C:** Record actual deployment evidence and remaining work; mark
+- [x] **D05-C:** Record actual deployment evidence and remaining work; mark
   `LIVE_VERIFIED` only after the required live checks pass.
 
 ## Integration and verification map
@@ -236,6 +238,9 @@ flag and its `gate` command requires approval. Do not invent an approval record.
 Use `verify-live` only after an authorised deployment. Record exact commands,
 counts and evidence then; historical passing counts do not verify this release.
 
-D02–D04 are complete with acceptance evidence in the candidate review. The user
-accepted that candidate and authorised D05; release and live verification are in
-progress. Exact online date and pagination remain omitted.
+D02–D04 are complete with acceptance evidence in the candidate review. D05-A–C
+are complete: PR #8, successful Pages run 46708157338, full live bilingual browser
+matrix and four actual matching CV downloads PASS. Post-promotion regression
+suite 102/102 PASS, zero skips. Exact commands, hashes, limitations and evidence
+are in the deployment report/checks; no release dependency remains. Exact online
+date and pagination remain omitted.

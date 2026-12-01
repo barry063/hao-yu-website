@@ -1,0 +1,360 @@
+{
+  "date": "2026-12-01",
+  "state": "LIVE_VERIFIED",
+  "tasks_completed": [
+    "D05-A",
+    "D05-B",
+    "D05-C"
+  ],
+  "candidate": "ebf084e053a4f9419a74a91abcf0881e21a79531ff582e3856bba0913a5fe174",
+  "pr": "https://github.com/barry063/hao-yu-website/pull/8",
+  "release_commit": "a71f654b23e5f6b8934d8a513456898ef0584c03",
+  "initial_verified_deployment": {
+    "state": "LIVE_VERIFIED",
+    "candidate": "ebf084e053a4f9419a74a91abcf0881e21a79531ff582e3856bba0913a5fe174",
+    "commit": "32b31743da695e2a95286d316d6471031fde2b7d",
+    "run_id": 46708157338,
+    "run_url": "https://github.com/barry063/hao-yu-website/actions/runs/46708157338",
+    "target": "https://barry063.github.io/hao-yu-website/",
+    "checks": [
+      {
+        "file": ".nojekyll",
+        "result": "PASS",
+        "method": "COMMIT"
+      },
+      {
+        "file": "index.html",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "styles.css",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "script.js",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "favicon.svg",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "robots.txt",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "sitemap.xml",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "assets/Hao_Yu_CV.pdf",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "assets/hao-yu-portrait.jpg",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "assets/og-image.png",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "zh/index.html",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "assets/Hao_Yu_CV_CN.pdf",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      },
+      {
+        "file": "assets/og-image-zh.png",
+        "result": "PASS",
+        "method": "COMMIT_AND_LIVE"
+      }
+    ],
+    "browser": {
+      "browser": "158.0.8127.38",
+      "locales": {
+        "en": {
+          "browser": "158.0.8127.38",
+          "checks": [
+            {
+              "width": 375,
+              "result": "PASS",
+              "keyboard": "PASS",
+              "reduced_motion": "PASS",
+              "language_switch": "PASS",
+              "cv_download": "PASS",
+              "refresh_history": "PASS"
+            },
+            {
+              "width": 768,
+              "result": "PASS",
+              "keyboard": "PASS",
+              "reduced_motion": "PASS",
+              "language_switch": "PASS",
+              "cv_download": "PASS",
+              "refresh_history": "PASS"
+            },
+            {
+              "width": 1440,
+              "result": "PASS",
+              "keyboard": "PASS",
+              "reduced_motion": "PASS",
+              "language_switch": "PASS",
+              "cv_download": "PASS",
+              "refresh_history": "PASS"
+            },
+            {
+              "width": 1440,
+              "zoom_200_percent": "PASS",
+              "result": "PASS",
+              "keyboard": "PASS",
+              "reduced_motion": "PASS",
+              "anchors": "PASS",
+              "dimensions": {
+                "inner": 711,
+                "outer": 1440,
+                "dpr": 2,
+                "cssZoom": "1",
+                "overflow": false
+              },
+              "capture_method": "Physical viewport via CDP after keyboard navigation and paint; CSS zoom remains 1"
+            }
+          ],
+          "no_js": "PASS",
+          "full_accessibility_audit": "NOT RUN"
+        },
+        "zh": {
+          "browser": "158.0.8127.38",
+          "checks": [
+            {
+              "width": 375,
+              "result": "PASS",
+              "keyboard": "PASS",
+              "reduced_motion": "PASS",
+              "language_switch": "PASS",
+              "cv_download": "PASS",
+              "refresh_history": "PASS"
+            },
+            {
+              "width": 768,
+              "result": "PASS",
+              "keyboard": "PASS",
+              "reduced_motion": "PASS",
+              "language_switch": "PASS",
+              "cv_download": "PASS",
+              "refresh_history": "PASS"
+            },
+            {
+              "width": 1440,
+              "result": "PASS",
+              "keyboard": "PASS",
+              "reduced_motion": "PASS",
+              "language_switch": "PASS",
+              "cv_download": "PASS",
+              "refresh_history": "PASS"
+            },
+            {
+              "width": 1440,
+              "zoom_200_percent": "PASS",
+              "result": "PASS",
+              "keyboard": "PASS",
+              "reduced_motion": "PASS",
+              "anchors": "PASS",
+              "dimensions": {
+                "inner": 711,
+                "outer": 1440,
+                "dpr": 2,
+                "cssZoom": "1",
+                "overflow": false
+              },
+              "capture_method": "Physical viewport via CDP after keyboard navigation and paint; CSS zoom remains 1"
+            }
+          ],
+          "no_js": "PASS",
+          "full_accessibility_audit": "NOT RUN"
+        }
+      },
+      "result": "PASS",
+      "full_accessibility_audit": "NOT RUN"
+    }
+  },
+  "ordinary_url_and_actual_download_checks": {
+    "candidate": "ebf084e053a4f9419a74a91abcf0881e21a79531ff582e3856bba0913a5fe174",
+    "commit": "32b31743da695e2a95286d316d6471031fde2b7d",
+    "base": "https://barry063.github.io/hao-yu-website/",
+    "started_at": "2026-12-01T17:53:59.005Z",
+    "result": "PASS",
+    "cache_busting": false,
+    "browser_contexts": "Fresh isolated context for each language and viewport",
+    "html_comparison": "Live response bytes equal committed HTML exactly; committed HTML equals reviewed candidate after Git CRLF-to-LF text normalisation only. PDF comparisons are exact raw bytes.",
+    "results": [
+      {
+        "locale": "en",
+        "width": 1440,
+        "page": "https://barry063.github.io/hao-yu-website/",
+        "page_http": 200,
+        "page_matches_candidate": true,
+        "page_sha256": "9560bfef56d793e85c3b5929de28931300cc91df3c18c434bcfc983ad10f201e",
+        "matching_pdf_links": 2,
+        "download_filename": "Hao_Yu_CV.pdf",
+        "download_sha256": "bcfa64686d35d3d8c10dac3c707aeb1c9ae9250d29a53d51c5cf661fe71e6c80",
+        "actual_browser_download": "PASS",
+        "direct_pdf_http": 200,
+        "direct_pdf_hash": "PASS",
+        "language_switch_at_cv": "PASS",
+        "switched_page_matching_pdf_links": "PASS",
+        "horizontal_overflow": false,
+        "javascript_errors": 0
+      },
+      {
+        "locale": "en",
+        "width": 375,
+        "page": "https://barry063.github.io/hao-yu-website/",
+        "page_http": 200,
+        "page_matches_candidate": true,
+        "page_sha256": "9560bfef56d793e85c3b5929de28931300cc91df3c18c434bcfc983ad10f201e",
+        "matching_pdf_links": 2,
+        "download_filename": "Hao_Yu_CV.pdf",
+        "download_sha256": "bcfa64686d35d3d8c10dac3c707aeb1c9ae9250d29a53d51c5cf661fe71e6c80",
+        "actual_browser_download": "PASS",
+        "direct_pdf_http": 200,
+        "direct_pdf_hash": "PASS",
+        "language_switch_at_cv": "PASS",
+        "switched_page_matching_pdf_links": "PASS",
+        "horizontal_overflow": false,
+        "javascript_errors": 0
+      },
+      {
+        "locale": "zh",
+        "width": 1440,
+        "page": "https://barry063.github.io/hao-yu-website/zh/",
+        "page_http": 200,
+        "page_matches_candidate": true,
+        "page_sha256": "52ed02480d8b466bb1ca67757c18892c0a187b0dc059c5ee2dd6841c4b7ca817",
+        "matching_pdf_links": 2,
+        "download_filename": "Hao_Yu_CV_CN.pdf",
+        "download_sha256": "4d1c3760f7255f0cad89e73fbbe9b3f7176428593b4878829adf9b3001c239e1",
+        "actual_browser_download": "PASS",
+        "direct_pdf_http": 200,
+        "direct_pdf_hash": "PASS",
+        "language_switch_at_cv": "PASS",
+        "switched_page_matching_pdf_links": "PASS",
+        "horizontal_overflow": false,
+        "javascript_errors": 0
+      },
+      {
+        "locale": "zh",
+        "width": 375,
+        "page": "https://barry063.github.io/hao-yu-website/zh/",
+        "page_http": 200,
+        "page_matches_candidate": true,
+        "page_sha256": "52ed02480d8b466bb1ca67757c18892c0a187b0dc059c5ee2dd6841c4b7ca817",
+        "matching_pdf_links": 2,
+        "download_filename": "Hao_Yu_CV_CN.pdf",
+        "download_sha256": "4d1c3760f7255f0cad89e73fbbe9b3f7176428593b4878829adf9b3001c239e1",
+        "actual_browser_download": "PASS",
+        "direct_pdf_http": 200,
+        "direct_pdf_hash": "PASS",
+        "language_switch_at_cv": "PASS",
+        "switched_page_matching_pdf_links": "PASS",
+        "horizontal_overflow": false,
+        "javascript_errors": 0
+      }
+    ],
+    "browser": "158.0.8127.38",
+    "completed_at": "2026-12-01T17:54:10.713Z"
+  },
+  "visual_review": {
+    "review_date": "2026-12-01",
+    "result": "PASS",
+    "candidate_sha256": "ebf084e053a4f9419a74a91abcf0881e21a79531ff582e3856bba0913a5fe174",
+    "deployed_commit": "32b3174",
+    "deployment_run": "46708157338",
+    "method": "Visual inspection of all 16 saved live screenshots using view_image; no site edits.",
+    "screenshots_inspected": [
+      "live-en-1440-hero.png",
+      "live-en-1440-publications.png",
+      "live-en-1440-mos2.png",
+      "live-en-1440-cv.png",
+      "live-en-375-hero.png",
+      "live-en-375-publications.png",
+      "live-en-375-mos2.png",
+      "live-en-375-cv.png",
+      "live-zh-1440-hero.png",
+      "live-zh-1440-publications.png",
+      "live-zh-1440-mos2.png",
+      "live-zh-1440-cv.png",
+      "live-zh-375-hero.png",
+      "live-zh-375-publications.png",
+      "live-zh-375-mos2.png",
+      "live-zh-375-cv.png"
+    ],
+    "checks": {
+      "layout": "PASS: no unintended clipping, overlap or horizontal overflow visible at either width; normal viewport cropping of following content is expected.",
+      "chinese_glyphs": "PASS: Chinese text renders legibly in desktop and mobile hero, publications, project and CV sections.",
+      "s1_wrapping": "PASS: long S1 title and author list wrap within the mobile content area; title, all authors, contribution, ACS Nano and DOI are readable in both languages.",
+      "publication_status": "PASS: both publication screenshots display a published-paper count of 5 and S1 first with year 2026; both project cards state publication in ACS Nano (2026).",
+      "contribution_boundaries": "PASS: both project cards visibly distinguish personal Raman/PL measurements and mapping from the other coauthors' growth platform and complementary measurements.",
+      "hero_wording": "PASS: both languages identify a PhD researcher/student and thesis submission on 30 September 2026.",
+      "cv_wording": "PASS: English screenshots show Download English CV (PDF); Chinese screenshots show the Chinese CV download; both display the 1 December 2026 update date.",
+      "language_controls": "PASS: English and Chinese controls are legible in desktop and mobile headers; mobile menu control does not obscure them."
+    },
+    "findings": [],
+    "limitations": [
+      "This review covers the saved hero, publications, MoS2 and CV views, not a complete accessibility audit.",
+      "Language switching, full DOM counts, HTTP responses and downloaded PDF bytes are covered separately by live automation."
+    ]
+  },
+  "doi_destination": {
+    "checked_at": "2026-12-01T17:49:09.454Z",
+    "requested_url": "https://doi.org/10.1021/acsnano.6c13090",
+    "method": "GET; follow redirects; ordinary DOI URL; no cache-busting query",
+    "status": 403,
+    "resolved_url": "https://pubs.acs.org/ancac3/article/doi/10.1021/acsnano.6c13090/5479064/Closed-Loop-Crystal-Layer-Writing-of-Atomically",
+    "result": "INCONCLUSIVE",
+    "scope": "DOI redirect inspected; publisher retrieval not verified"
+  },
+  "approval_recorded": true,
+  "rollback_dry_run": "ROLLBACK_CHECKED",
+  "canonical_source_export_fingerprints_preserved": 10,
+  "ownership_fields": 426,
+  "local_checks": {
+    "site_html_metadata_xml": "PASS",
+    "navigation": {
+      "tests": 7,
+      "passed": 7
+    },
+    "propagation": {
+      "tests": 102,
+      "passed": 102,
+      "failed": 0,
+      "skipped": 0
+    },
+    "public_exposure": "PASS"
+  },
+  "resolved_attempts": [
+    "Five old unpublished-S1 fixture assumptions corrected using frozen test inputs; production and candidate unchanged.",
+    "GitHub connector writes returned 403; configured Git credential used only in GitHub CLI child-process memory.",
+    "Initial raw HTML candidate comparison detected Git CRLF-to-LF conversion; live bytes match exact committed HTML, and committed HTML matches candidate with only that conversion. All PDF comparisons remain exact raw bytes."
+  ],
+  "remaining": {
+    "release_tasks": [],
+    "full_accessibility_audit": "NOT RUN; separate W07/P08 work",
+    "external_profile_indexing": "U06 remains separate",
+    "watcher_migration": "Separate scope; installed watcher unchanged"
+  },
+  "documentation_followup": "A documentation-only commit records this verified content deployment. The same candidate is checked again against that final deployed revision; final revision evidence remains in ignored local release QA and private release state."
+}

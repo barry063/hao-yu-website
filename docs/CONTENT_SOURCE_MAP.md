@@ -7,7 +7,8 @@ Acceptance evidence: [P01–P02 report](releases/2026-10-05-p01-p02.md).
 
 1 December 2026 candidate: `content/proposals/2026-12-01.json` and its matching
 `2026-12-01-field-ownership.json` map 426 fields. Following the explicit release
-instruction, the exact reviewed dataset/register pair is promoted for publication. Stable S1 is published online in ACS Nano, with canonical
+instruction, the exact reviewed dataset/register pair is published and LIVE_VERIFIED
+through PR #8 and Pages run 46708157338. Stable S1 is published online in ACS Nano, with canonical
 title/authors/year/DOI and provenance at EB §§3.5,5.1. PROJECT-MOS2 references
 S1's DOI and current status in both languages. Two Chinese translation bindings
 and both independently reviewed public CVs were refreshed; seven current source

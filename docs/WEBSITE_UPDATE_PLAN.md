@@ -1,13 +1,13 @@
 # Website update plan and verification contract
 
 Created: 5 October 2026. Baseline: website commit `2c3ba49`.
-Plan version: 1.17. Release-1 milestone: `LIVE_CONTENT_VERIFIED_BROWSER_QA_DEFERRED`.
+Plan version: 1.18. Release-1 milestone: `LIVE_CONTENT_VERIFIED_BROWSER_QA_DEFERRED`.
 Workflow milestone: `P01_P06_COMPLETE_LIVE_VERIFIED`.
 Watcher milestone: `P07_COMPLETE_INSTALLED_VERIFIED`.
 November content milestone: `LIVE_VERIFIED`; N01–N04 DONE.
 
-1 December publication-refresh milestone: `APPROVED_FOR_PUBLICATION`;
-D01–D04 DONE; D05 IN_PROGRESS. The user accepted both previews and CVs and said:
+1 December publication-refresh milestone: `LIVE_VERIFIED`;
+D01–D05 DONE. The user accepted both previews and CVs and said:
 “Looks good. Please publish both language versions and the updated CVs, then
 verify the live site, language switching and matching CV downloads.” This
 supplies exact-candidate approval, promotion, commit/push, PR/merge, publication
@@ -16,6 +16,8 @@ Candidate: `ebf084e053a4f9419a74a91abcf0881e21a79531ff582e3856bba0913a5fe174`.
 See [the December candidate review](releases/2026-12-01-publication-review.md),
 [checks](releases/2026-12-01-publication-review-checks.json) and
 [publication refresh plan](2026-12-01_PUBLICATION_REFRESH_PLAN.md).
+Publication and live evidence: [deployment report](releases/2026-12-01-publication-deployment.md)
+and [checks](releases/2026-12-01-publication-deployment-checks.json).
 The earlier preview-only boundary is historical; review is complete.
 
 17 November bilingual milestone: `LIVE_VERIFIED`; L01–L07 DONE.
@@ -276,7 +278,7 @@ decision. `DONE` requires every listed acceptance criterion to pass with evidenc
 | D02 | Support online-first records and prepare bilingual content | D01; implementation instruction | DONE | D02-A–D PASS; exact online-first mirrors/venue, full S1 citation, both project cards, 426-field coverage and seven-source calibration; December review |
 | D03 | Refresh both public CVs | D01; implementation instruction; D02 shared-fact coordination | DONE | D03-A–D PASS; four EN/two CN pages visually inspected; exact PDF/status/privacy/link/source/fact checks; December review |
 | D04 | Build, verify and present December candidate | D02, D03 | DONE | D04-A–C PASS; 101/101 regressions; both-locale browser/download/project-path checks; exact technical gate and repeat-build hashes; December review |
-| D05 | Publish and verify December candidate | D04; applicable release authority | IN_PROGRESS | Exact user approval recorded; candidate promoted with matching register; current main/root hosting checked; live verification pending |
+| D05 | Publish and verify December candidate | D04; applicable release authority | DONE | PR #8/Pages run 46708157338; LIVE_VERIFIED; both languages and four actual matching CV downloads PASS; deployment report/checks |
 
 ## Acceptance criteria
 
@@ -1251,6 +1253,33 @@ completes at W08. Release 2 completes at W11 with its readiness/live status stat
   `tmp/qa/2026-12-01-release/` promotion, root-check and propagation records.
   PR delivery and actual live verification follow. D05 IN_PROGRESS; no
   LIVE_VERIFIED claim yet. Canonical sources and installed watcher unchanged.
+
+### 1 December 2026 — publication and live verification complete
+
+- D05-A: exact approved release head `a71f654` merged through PR #8 into
+  `32b3174`. Pages run `46708157338` successful; existing main/root hosting
+  unchanged. Connector write HTTP 403 resolved with the authorised CLI fallback,
+  using the configured Git credential only in child-process memory.
+- D05-B: `verify-live.mjs` returned LIVE_VERIFIED. Committed dataset/thirteen
+  visitor outputs and twelve served resources match the approved candidate.
+  Both languages PASS at 375/768/1440 and native 200% zoom, keyboard/skip/menu/
+  focus, valid section switching, refresh/Back/Forward, reduced motion and no JS.
+- Four actual desktop/mobile download-button clicks PASS: correct English/Chinese
+  filenames and exact reviewed PDF hashes; ordinary page/PDF URLs HTTP 200.
+  CV-section language switching retains the section and matching download links.
+  Initial raw HTML comparison identified only Git CRLF-to-LF conversion; final
+  live HTML exactly matches the deployed commit, itself equal to the candidate
+  with only that text conversion. All PDF comparisons remain exact raw bytes.
+- D05-C: live desktop/mobile screenshots and both 200%-zoom publication views
+  inspected; no layout defects. Ten canonical source/export fingerprints remain
+  unchanged. DOI resolves to ACS but publisher HTTP 403 remains INCONCLUSIVE.
+  Full accessibility audit NOT RUN. Final post-promotion suite: 102/102 PASS;
+  site/content/XML and seven navigation checks PASS. No canonical/watcher edits.
+- Evidence: `releases/2026-12-01-publication-deployment.md` and checks JSON;
+  ignored `tmp/qa/2026-12-01-release/`, with private approval/rollback/release state.
+  A documentation-only follow-up receives a final deployed-revision check against
+  the same candidate. D01–D05 DONE; no release dependency remains. U06, W07/P08
+  and watcher migration retain their separate scopes and states.
 
 ## Reusable continuation prompt
 
