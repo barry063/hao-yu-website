@@ -10,6 +10,7 @@ import { packageFor, PACKAGES, approve, gate } from '../../scripts/review-workfl
 import { derivePublic } from '../../scripts/canonical-adapters.mjs';
 import { calibrate } from '../../scripts/prepare-update.mjs';
 import { fixture } from './workflow-fixture.mjs';
+import { loadEnglishFixture } from './english-fixture.mjs';
 
 function releaseFixture() {
   const base=fs.mkdtempSync(path.join(os.tmpdir(),'hao-bilingual-rollback-'));
@@ -152,9 +153,12 @@ test('immutable bilingual packages require both PDF reviews and the exact locale
 });
 
 test('approved synthetic bilingual promotion adds new files, invalidates changed locale inputs and rolls back the first release',()=>{
-  const f=fixture();let packageDir;
+  // The historical bilingual policy and its synthetic canonical sources must
+  // describe the same release, independently of later published paper updates.
+  const historical=path.join(ROOT,'content/proposals/2026-11-17.json');
+  const f=fixture(loadEnglishFixture(historical));let packageDir;
   try {
-    const data=loadPublic(path.join(ROOT,'content/proposals/2026-11-17.json'));
+    const data=loadPublic(historical);
     for(const source of data.sources)if(!f.data.sources.some(s=>s.id===source.id)){
       const file=path.join(f.sourceRoot,source.path);fs.mkdirSync(path.dirname(file),{recursive:true});
       fs.writeFileSync(file,'Reviewed synthetic '+source.id+' source');

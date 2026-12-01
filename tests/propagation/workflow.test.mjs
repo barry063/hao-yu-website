@@ -8,9 +8,14 @@ import {approve,gate,packageFor,PACKAGES} from '../../scripts/review-workflow.mj
 import {promote,rollback} from '../../scripts/release-workflow.mjs';
 import {renderSite} from '../../scripts/render-site.mjs';
 import {fixture,SENTINEL} from './workflow-fixture.mjs';
+import {loadEnglishFixture} from './english-fixture.mjs';
 const snapshot=f=>readSources(f.sourceRoot,f.data.sources);
 const derive=f=>derivePublic(f.data,snapshot(f).texts,f.texts);
 const opts=f=>({sourceRoot:f.sourceRoot,stateRoot:f.stateRoot,releaseDate:'2026-10-06'});
+const compact=text=>text.replace(/\s+/g,' ').trim();
+const conflictingS1Label=f=>f.data.outputs.find(o=>o.id==='S1').status==='PUBLISHED'?'Under review':'Published';
+// Acceptance transitions start from a frozen, unpublished policy with no DOI.
+const unpublishedFixture=()=>fixture(loadEnglishFixture(path.join(ROOT,'content/proposals/2026-11-17.json')));
 test('initial reviewed policy cannot make a pending change count as already published',()=>{
  const f=fixture();try{
  f.edit('EB',t=>t.replaceAll(f.data.profile.email,'pending-fixture@example.org'));
@@ -30,20 +35,33 @@ test('unchanged and private-only edits are NO_CHANGE; approved baseline remains 
  }finally{f.clean();}
 });
 test('single owner status and contact/link edits reach project, output groups, profile metadata and CV model',()=>{
- const f=fixture();try{f.editRecords(r=>r.find(o=>o.id==='S1').status='accepted');
+ const f=unpublishedFixture();try{f.editRecords(r=>r.find(o=>o.id==='S1').status='accepted');
  f.edit('EB',t=>t.replaceAll(f.data.profile.email,'fixture@example.org').replaceAll(f.data.links.find(l=>l.id==='ORCID').url,'https://orcid.org/0000-0000-0000-0000'));
- const d=derive(f),html=renderSite(d),n=normalise(d);assert.ok(html.includes('The co-authored manuscript is accepted.'));
+ const d=derive(f),html=renderSite(d),n=normalise(d);
+ const project=html.match(/<article class="project-card" data-record="PROJECT-MOS2">([\s\S]*?)<\/article>/)[1];
+ assert.match(project,/\baccepted\b/);assert.doesNotMatch(project,/\{\{/);
  assert.ok(html.includes('>Accepted<'));assert.equal(d.outputs.find(o=>o.id==='S1').authors,null);assert.equal(n.site.email,'fixture@example.org');
  assert.ok(html.includes('mailto:fixture@example.org'));assert.ok(html.includes('0000-0000-0000-0000'));
  }finally{f.clean();}
 });
+
+test('published citation loss cannot leave a dangling project DOI link',()=>{
+ const f=fixture(loadEnglishFixture(path.join(ROOT,'content/proposals/2026-12-01.json')));
+ try {
+  assert.equal(f.data.outputs.find(o=>o.id==='S1').status,'PUBLISHED');
+  assert.equal(f.data.narratives.find(n=>n.id==='PROJECT-MOS2').links[0].output_link_index,0);
+  f.editRecords(r=>r.find(o=>o.id==='S1').status='accepted');
+  assert.throws(()=>derive(f),/Missing output link reference/);
+ }finally{f.clean();}
+});
 test('precleared addition, deletion and clearance loss update counts and dependent project wording',()=>{
- const f=fixture();try{const slot=structuredClone(f.data.outputs[0]);slot.id='J5';slot.title='A cleared synthetic article';f.data.outputs.push(slot);
+ const f=fixture();try{const count=f.data.outputs.filter(o=>o.selected&&o.status==='PUBLISHED').length;
+ const slot=structuredClone(f.data.outputs[0]);slot.id='J5';slot.title='A cleared synthetic article';f.data.outputs.push(slot);
  const raw=JSON.parse(f.texts.CONTRIB).records[0];f.editRecords(r=>r.push({...raw,id:'J5',title:slot.title}));
  f.edit('EB',t=>t.replace('# 10. Awards','| J5 | CONTRIB |\n# 10. Awards'));f.edit('PUB',t=>t+'| J5 | CONTRIB |\n');
  // This owner-reference addition is structural, and explicitly reviewed with the new slot.
  f.texts.EB=snapshot(f).texts.EB;f.texts.PUB=snapshot(f).texts.PUB;
- assert.ok(renderSite(derive(f)).includes('Published journal articles <span>5</span>'));
+ assert.ok(renderSite(derive(f)).includes(`Published journal articles <span>${count+1}</span>`));
  f.editRecords(r=>r.splice(r.findIndex(o=>o.id==='J2'),1));assert.ok(!renderSite(derive(f)).includes('data-record="J2"'));
  f.editRecords(r=>r.find(o=>o.id==='S1').public_visibility='HOLD');const d=derive(f);
  assert.ok(!d.outputs.some(o=>o.id==='S1'));assert.ok(!d.narratives.some(n=>n.id==='PROJECT-MOS2'));
@@ -71,11 +89,12 @@ test('explicit reviewed recalibration retains publication baseline; addition/del
  assert.ok(p.review.changes.some(c=>c.field==='/outputs/J5'));assert.ok(p.review.changes.some(c=>c.field==='/outputs/J2'));
  const parsed=spawnSync(process.env.SITE_PYTHON||'python',['-c','import pdfplumber,sys;print(" ".join(p.extract_text() for p in pdfplumber.open(sys.argv[1]).pages))',path.join(p.dir,'visitor/assets/Hao_Yu_CV.pdf')],{encoding:'utf8'});
  assert.equal(parsed.status,0);assert.ok(parsed.stdout.includes(slot.title));assert.ok(parsed.stdout.includes('Viva completed 2 October 2026.'));
- assert.ok(!parsed.stdout.includes(f.data.outputs.find(o=>o.id==='J2').title));assert.ok(!parsed.stdout.includes('Accepted: Closed-loop'));assert.equal(p.data.profile.role,f.data.profile.role);
+ assert.ok(!compact(parsed.stdout).includes(compact(f.data.outputs.find(o=>o.id==='J2').title)));
+ assert.ok(!compact(parsed.stdout).includes(compact(f.data.outputs.find(o=>o.id==='S1').title)));assert.equal(p.data.profile.role,f.data.profile.role);
  }finally{if(candidate)removeOwnedDirectory(PACKAGES,path.join(PACKAGES,candidate));f.clean();}
 });
 test('unsupported editorial changes, ambiguous mirrors and missing clearance fail closed privately',async()=>{
- for(const change of [f=>f.edit('PROFILE',t=>t+SENTINEL),f=>f.edit('EB',t=>t.replace('Reviewed synthetic honours','Unsupported honours '+SENTINEL)),f=>f.edit('EB',t=>t.replaceAll('| CHECKED |','| CHECKED [VERIFY] |')),f=>f.edit('PUB',t=>t.replace('| S1 | CONTRIB |','| S1 | Published |')),
+ for(const change of [f=>f.edit('PROFILE',t=>t+SENTINEL),f=>f.edit('EB',t=>t.replace('Reviewed synthetic honours','Unsupported honours '+SENTINEL)),f=>f.edit('EB',t=>t.replaceAll('| CHECKED |','| CHECKED [VERIFY] |')),f=>f.edit('PUB',t=>t.replace('| S1 | CONTRIB |',`| S1 | ${conflictingS1Label(f)} |`)),
  f=>f.editRecords(r=>r.push({id:'UNREVIEWED',title:SENTINEL,status:'published'})),f=>f.edit('CONTRIB',()=>'{invalid'),
  f=>f.editRecords(r=>r.find(o=>o.id==='S1').public_evidence_status='VERIFY')]){
  const f=fixture();try{change(f);const result=await prepare(opts(f));assert.equal(result.state,'NEEDS_RECONCILIATION');
@@ -91,7 +110,7 @@ test('unavailable roots, concurrent changes and failed checks never create a REA
  }finally{f.clean();}
 });
 test('real review package, PDF propagation, privacy, deterministic outputs, approval invalidation and rollback',async()=>{
- const f=fixture(),created=[];try{
+ const f=unpublishedFixture(),created=[];try{
  f.editRecords(r=>r.find(o=>o.id==='S1').status='accepted');f.edit('EB',t=>t.replaceAll(f.data.profile.email,'fixture@example.org'));
  const result=await prepare(opts(f));assert.equal(result.state,'READY_FOR_REVIEW',JSON.stringify(result));created.push(result.candidate);
  const p=packageFor(result.candidate),options={...opts(f),id:result.candidate,target:result.target};
@@ -101,7 +120,8 @@ test('real review package, PDF propagation, privacy, deterministic outputs, appr
  assert.deepEqual(packageFor(repeat.candidate).manifest.outputs,p.manifest.outputs);
  for(const file of ['data.json','manifest.json','review.json',...VISITOR_FILES.map(v=>'visitor/'+v)])assert.ok(!fs.readFileSync(path.join(p.dir,file)).includes(Buffer.from(SENTINEL)),file);
  const parsed=spawnSync(process.env.SITE_PYTHON||'python',['-c','import pdfplumber,sys;print(" ".join(p.extract_text() for p in pdfplumber.open(sys.argv[1]).pages))',path.join(p.dir,'visitor/assets/Hao_Yu_CV.pdf')],{encoding:'utf8'});
- assert.equal(parsed.status,0);assert.ok(parsed.stdout.includes('Accepted: Closed-loop'));assert.ok(parsed.stdout.includes('fixture@example.org'));assert.ok(!parsed.stdout.includes(SENTINEL));
+ assert.equal(parsed.status,0);assert.ok(compact(parsed.stdout).includes('Accepted: '+compact(f.data.outputs.find(o=>o.id==='S1').title)));
+ assert.ok(parsed.stdout.includes('fixture@example.org'));assert.ok(!parsed.stdout.includes(SENTINEL));
  assert.throws(()=>gate(options));assert.throws(()=>promote({...options,authorisePublication:true}));
  const decision={...options,actor:'Synthetic test operator',statement:'Synthetic fixture approval only',decision:'APPROVE'};
  const a=approve(decision);assert.deepEqual(approve(decision),a);assert.ok(gate(options));assert.throws(()=>gate({...options,target:'https://example.org/'}));

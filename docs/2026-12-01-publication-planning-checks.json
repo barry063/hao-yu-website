@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-01",
+  "task": "D01",
+  "milestone": "PLAN_READY_FOR_REVIEW",
+  "baseline_commit": "5526853f75aa022eaddca3912aad72ab44b8510e",
+  "initial_website_worktree": "CLEAN",
+  "canonical_root_git": "NOT A GIT REPOSITORY",
+  "nested_chinese_checkout": "CLEAN",
+  "scope": "Planning only; no canonical, visitor, dataset, PDF, implementation or installed-watcher edits; no commit, push or deployment",
+  "sources": [
+    {
+      "id": "EB",
+      "path": "1 Master Academic CV/Evidence_Bank.md",
+      "baseline_sha256": "d931cb0a1deb0279d8fda158736b87048ee44eb1d1ba7ac7b7e02316e803c4fb",
+      "current_sha256": "033ba4f9090d9fa098cc071e789a5c5d364ee0813e2462ee097ac29d9635e45f",
+      "changed": true
+    },
+    {
+      "id": "PUB",
+      "path": "4 Publication list/Master_Publication_List.md",
+      "baseline_sha256": "7c13311a55b85ca700e4f59ccd88f46ecdd67e1a40a9630259f3624cfc42deb1",
+      "current_sha256": "b4ad2070fe36ec400b2077b953bfa963c1c449c49858cbba837c2c18a5ea8e45",
+      "changed": true
+    },
+    {
+      "id": "CONTRIB",
+      "path": "4 Publication list/Publication_Contributions.json",
+      "baseline_sha256": "11bdafd8c39e0aa78c8ae384daade584fbacc7a9a653c8109a01e42a2c54ffd6",
+      "current_sha256": "0eb6bf86625f82ee2ae44158c96d246e174d1a87dc1059e008fb71c05e2964c5",
+      "changed": true
+    },
+    {
+      "id": "PROFILE",
+      "path": "3 Research Profile/Hao_Yu_Application_Evidence_Wording.md",
+      "baseline_sha256": "983c142838d4edb700b89e6b7980203b49fd748df5ef5bd78cc035fc077eb51a",
+      "current_sha256": "983c142838d4edb700b89e6b7980203b49fd748df5ef5bd78cc035fc077eb51a",
+      "changed": false
+    },
+    {
+      "id": "EXPORT",
+      "path": "1 Master Academic CV/Current_Export_Record.json",
+      "baseline_sha256": "1c5f117c072568590643a1c2ec3a5932888965a3101ee5f7813473308f48e325",
+      "current_sha256": "eff3a463462bc534676817a09de0a1a88fd9830d24d0436b37b551ed18bf07dc",
+      "changed": true
+    },
+    {
+      "id": "CN_CV",
+      "path": "9 Chinese CV/hao_CN_CV/resume.tex",
+      "baseline_sha256": "49c07d87e81ccba0ea33939151d8e97091970c5f0ecdf96fecef8f6671e90701",
+      "current_sha256": "e852fdb22194eafdb8b268cd809cd0b51d44141dfef4ece7f6292fe173ac5c2e",
+      "changed": true
+    },
+    {
+      "id": "CN_WORDING",
+      "path": "9 Chinese CV/Chinese_Application_Evidence_Wording.md",
+      "baseline_sha256": "07c1a7b029f4776d6abf75c0799ffb8052dd6a91bb96c17b4927298b5061086d",
+      "current_sha256": "c3800c77bc43f1f1857181535c228829960f75be467cf3e5699e4f144e207b7e",
+      "changed": true
+    }
+  ],
+  "preserved_pre_acceptance_baselines_match_release": {
+    "EB": true,
+    "PUB": true,
+    "CONTRIB": true,
+    "PROFILE": true,
+    "EXPORT": true,
+    "CN_CV": true,
+    "CN_WORDING": true
+  },
+  "semantic_review": {
+    "changed_declared_sources": 6,
+    "unchanged_profile": true,
+    "non_s1_publication_records_identical": true,
+    "s1_personal_contribution_fields_unchanged": [
+      "contribution",
+      "contribution_boundary",
+      "role"
+    ],
+    "published_ids": [
+      "J1",
+      "J2",
+      "J3",
+      "J4",
+      "S1"
+    ],
+    "s1_status": "published",
+    "s1_publication_stage": "published_online",
+    "s2_status": "submitted",
+    "p1_status": "in_preparation",
+    "editorial_comparison": "Exact-baseline EB and Chinese wording review found S1-related changes only; narrative update is date/current S1 status only; no new qualification, employment or research-capability facts found",
+    "public_plan_privacy_review": "PASS; only public facts, generic source locators, technical findings and hashes"
+  },
+  "english_export": {
+    "date": "2026-12-01",
+    "pages_in_export_record": 4,
+    "source_match": true,
+    "pdf_match": true,
+    "evidence_match": true
+  },
+  "chinese_export": {
+    "pages_in_existing_qa": 2,
+    "pdf_matches_recorded_sha256": true,
+    "new_visual_review": "NOT RUN"
+  },
+  "adapter_probes": {
+    "current_format": "SOURCE_STATUS_CONFLICT",
+    "published_mirror_with_reviewed_cv_authors": "CITATION_METADATA",
+    "writes": "Only this ignored diagnostic result; no canonical/policy/workflow-state writes"
+  },
+  "external_metadata_retrieval": {
+    "doi_open": "UNAVAILABLE via web tool",
+    "cambridge_repository_open": "UNAVAILABLE via web tool",
+    "doi_search": "NO RESULTS",
+    "new_publisher_verification": "NOT VERIFIED",
+    "omitted_fields": [
+      "exact online publication date",
+      "volume",
+      "issue",
+      "pages"
+    ]
+  },
+  "checks": [
+    {
+      "acceptance": "D01-A",
+      "command_or_method": "git status --short; git log; current canonical source reads; Python SHA-256 comparisons with released data and preserved pre-acceptance snapshots",
+      "result": "PASS",
+      "evidence": "sources, baseline matches and export matches in this record"
+    },
+    {
+      "acceptance": "D01-B",
+      "command_or_method": "Baseline/current EB, Chinese wording and narrative comparisons; publication JSON record comparison; independent editorial/workflow reviews; node tmp/qa/2026-12-01-planning/probe-adapter.mjs <canonical-root>",
+      "result": "PASS",
+      "evidence": "semantic_review, adapter_probes and companion plan C01-C06/D02-D05"
+    },
+    {
+      "acceptance": "D01-C",
+      "command_or_method": "python tmp/qa/2026-12-01-planning/audit-planning.py; git diff --check; documentation exposure review",
+      "result": "PASS",
+      "evidence": "Acceptance IDs/links/UTF-8/JSON, source and protected-file hashes, plan-only diff verified"
+    }
+  ],
+  "preservation": {
+    "declared_sources": {
+      "EB": true,
+      "PUB": true,
+      "CONTRIB": true,
+      "PROFILE": true,
+      "EXPORT": true,
+      "CN_CV": true,
+      "CN_WORDING": true
+    },
+    "supplementary_source_count": 5,
+    "supplementary_sources_all_unchanged": true,
+    "protected_tracked_file_count": 151,
+    "protected_tracked_files_all_unchanged": true,
+    "git_head_unchanged": true
+  },
+  "not_run": [
+    "New PDF rendering or visual review",
+    "Candidate generation",
+    "Full regression suite",
+    "Browser/responsive/accessibility QA",
+    "Live-site verification",
+    "Publication"
+  ],
+  "plan": "2026-12-01_PUBLICATION_REFRESH_PLAN.md",
+  "private_audit_location": "Ignored tmp/qa/2026-12-01-planning/; canonical preserved snapshots remain in their source workspace"
+}

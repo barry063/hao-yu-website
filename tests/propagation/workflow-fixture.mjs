@@ -4,9 +4,9 @@ import { loadEnglishFixture } from './english-fixture.mjs';
 import { readSources, writeJSON } from '../../scripts/workflow-core.mjs';
 import { calibrate } from '../../scripts/prepare-update.mjs';
 export const SENTINEL='SYNTHETIC_PRIVATE_SENTINEL_9b46';
-export function fixture(){
+export function fixture(publicData=loadEnglishFixture()){
   const base=fs.mkdtempSync(path.join(os.tmpdir(),'hao-canonical-fixture-')),sourceRoot=path.join(base,'canonical'),stateRoot=path.join(base,'private-state');
-  fs.mkdirSync(sourceRoot);const data=loadEnglishFixture(),p=data.profile;
+  fs.mkdirSync(sourceRoot);const data=structuredClone(publicData),p=data.profile;
   // These synthetic scenarios change shared facts and must generate their own PDF.
   // Frozen master-derived PDF integrity is covered separately by reviewed-cv tests.
   delete data.presentation.cv_document;
@@ -21,7 +21,13 @@ export function fixture(){
     const raw={id:o.id,title:o.title,status:o.status==='RESEARCH_SOFTWARE'?'active_development':o.status.toLowerCase(),private_note:SENTINEL,contribution:['Reviewed safe contribution'],verification_state:'VERIFIED'};
     if(o.status==='PUBLISHED'){
       const m=o.venue.match(/^(.*) (\d+)(?:\((\d+)\)|, (Part \d+))?, ([^.]+)\.$/);
-      Object.assign(raw,{author_list_complete:true,authors:o.authors.slice(0,-1).split(/, | and /),year:o.year,journal:m[1],volume:m[2],issue:m[3]||m[4]||null,pages_or_article_number:m[5],doi:o.links[0].url.replace('https://doi.org/','')});
+      // The public contract stores online-first venues as the journal alone.
+      // Reconstruct the explicit synthetic canonical stage for a round trip.
+      const online=m?null:o.venue.match(/^([^,]+)\.$/);
+      if(!m&&!online)throw new Error('FIXTURE_CITATION_FORMAT');
+      const metadata=m?{journal:m[1],volume:m[2],issue:m[3]||m[4]||null,pages_or_article_number:m[5]}:
+        {journal:online[1],publication_stage:'published_online',volume:null,issue:null,pages_or_article_number:null};
+      Object.assign(raw,{author_list_complete:true,authors:o.authors.slice(0,-1).split(/, | and /),year:o.year,...metadata,doi:o.links[0].url.replace('https://doi.org/','')});
     }else if(o.kind==='SOFTWARE')raw.repository=o.links[0].url;return raw;
   });texts.CONTRIB=JSON.stringify({schema_version:'1.0',records,private_note:SENTINEL});
   for(const s of data.sources){const file=path.join(sourceRoot,s.path);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,texts[s.id]);}

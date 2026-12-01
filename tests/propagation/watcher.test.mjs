@@ -124,7 +124,8 @@ test('real adapters: private-only change is quiet, conflicting evidence produces
     const e=new WatcherEngine({now:()=>time,read,prepare:date=>withWorkflowLock(f.stateRoot,()=>prepare({sourceRoot:f.sourceRoot,stateRoot:f.stateRoot,releaseDate:date})),validateReady:()=>{},notify:async n=>{notices.push(n);return {};},save:()=>{}});
     await e.tick();time+=10000;await e.tick();assert.equal(e.state.status,'NO_CHANGE');
     f.edit('EXPORT',()=>JSON.stringify({private:SENTINEL+'edited'}));await e.tick();time+=10000;await e.tick();assert.equal(notices.length,0);
-    f.edit('PUB',t=>t.replace('| S1 | CONTRIB |','| S1 | Published |'));await e.tick();time+=10000;await e.tick();assert.equal(e.state.status,'NEEDS_RECONCILIATION');assert.equal(notices.length,1);
+    const conflictingStatus=f.data.outputs.find(o=>o.id==='S1').status==='PUBLISHED'?'Under review':'Published';
+    f.edit('PUB',t=>t.replace('| S1 | CONTRIB |',`| S1 | ${conflictingStatus} |`));await e.tick();time+=10000;await e.tick();assert.equal(e.state.status,'NEEDS_RECONCILIATION');assert.equal(notices.length,1);
     assert.ok(!JSON.stringify(e.state).includes(SENTINEL));
   }finally{f.clean();}
 });

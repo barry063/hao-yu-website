@@ -4,11 +4,11 @@ import { unchanged } from './workflow-core.mjs';
 
 const normal = text => text.replaceAll('\r\n','\n').replace(/[₂₃]/g,c=>c==='₂'?'2':'3').replace(/[–−]/g,'-').replace(/\*|"|“|”/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const statusMap={published:'PUBLISHED',accepted:'ACCEPTED',submitted:'SUBMITTED',under_review:'UNDER_REVIEW',in_preparation:'IN_PREPARATION',active_development:'RESEARCH_SOFTWARE'};
-// The evidence bank uses this exact label for a tutorial's submission status.
-// Do not accept arbitrary qualifiers or infer review/acceptance from submission.
+// Recognise only the documented additional mirror labels. Do not accept
+// arbitrary qualifiers or infer review/publication from an earlier status.
 function mirrorStatus(text) {
   const label=normal(text).replaceAll(' ','_');
-  return label==='submitted_tutorial'?'SUBMITTED':statusMap[label];
+  return label==='submitted_tutorial'?'SUBMITTED':label==='published_online'?'PUBLISHED':statusMap[label];
 }
 function section(text,id) {
   const lines=text.replaceAll('\r\n','\n').split('\n'),start=lines.findIndex(l=>new RegExp('^#{1,3} '+id.replaceAll('.','\\.')+'(?:\\. | |$)').test(l));
@@ -60,9 +60,15 @@ function mirrors(eb,pub,record) {
   if(found!==expected)throw new Error('SOURCE_STATUS_CONFLICT');
 }
 function publicTitle(text){return text.replace(/\b(HfSe|WS|MoS)2\b/g,'$1₂');}
-function authors(values){if(!Array.isArray(values)||values.length<1||values.some(v=>typeof v!=='string'))throw new Error('CITATION_AUTHORS');
+const nonempty=value=>typeof value==='string'&&value.trim().length>0;
+function authors(values){if(!Array.isArray(values)||values.length<1||values.some(v=>!nonempty(v)))throw new Error('CITATION_AUTHORS');
   return values.length===1?values[0]+'.':values.slice(0,-1).join(', ')+' and '+values.at(-1)+'.';}
-function venue(r){if(!r.journal||!r.volume||!r.pages_or_article_number)throw new Error('CITATION_METADATA');
+function venue(r){
+  if(!nonempty(r.journal))throw new Error('CITATION_METADATA');
+  // Online publication can precede final pagination. This exception needs an
+  // explicit canonical stage; partial or malformed pagination is never dropped.
+  if(r.publication_stage==='published_online'&&r.volume==null&&r.issue==null&&r.pages_or_article_number==null)return `${r.journal}.`;
+  if(!nonempty(r.volume)||!nonempty(r.pages_or_article_number)||(r.issue!=null&&!nonempty(r.issue)))throw new Error('CITATION_METADATA');
   const issue=r.issue ? /^\d+$/.test(r.issue)?`(${r.issue})`:', '+r.issue : '';
   return `${r.journal} ${r.volume}${issue}, ${r.pages_or_article_number.replaceAll('-','–')}.`;}
 function sourceRecords(text){let x;try{x=JSON.parse(text);}catch{throw new Error('CONTRIB_FORMAT');}if(x.schema_version!=='1.0'||!Array.isArray(x.records))throw new Error('CONTRIB_FORMAT');
@@ -124,10 +130,11 @@ export function derivePublic(policy,current,baseline) {
     if(previous&&!unchanged(protectedRecord(raw),protectedRecord(previous)))throw new Error('CONTRIBUTION_EDITORIAL');
     const output=structuredClone(cleared),status=statusMap[raw.status];if(!status)throw new Error('UNSUPPORTED_OUTPUT_STATUS');
     if(raw.public_evidence_status==='APPLICANT_CONFIRMED')output.provenance.evidence_status='APPLICANT_CONFIRMED';
+    if(status==='PUBLISHED'&&(raw.author_list_complete!==true||!Number.isInteger(raw.year)||!nonempty(raw.title)||
+      !nonempty(raw.doi)||!/^10\.\d{4,9}\/\S+$/.test(raw.doi)||!nonempty(output.cv_authors)||raw.title_status==='working_title'))throw new Error('PUBLIC_CITATION_CLEARANCE');
     try{mirrors(current.EB,current.PUB,raw);}catch(error){error.locator={sources:['EB','PUB','CONTRIB'],record:raw.id,field:'status'};throw error;}
     output.status=status;
     if(status==='PUBLISHED') {
-      if(raw.author_list_complete!==true||!Number.isInteger(raw.year)||!raw.doi||!output.cv_authors||raw.title_status==='working_title')throw new Error('PUBLIC_CITATION_CLEARANCE');
       output.title=publicTitle(raw.title);output.authors=authors(raw.authors);output.venue=venue(raw);output.year=raw.year;
       output.links[0]={label:'DOI',url:safeURL('https://doi.org/'+raw.doi)};
     } else if(output.kind==='SOFTWARE') {
