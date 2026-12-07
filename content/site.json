@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "release_date": "2026-12-01",
+  "release_date": "2026-12-07",
   "sources": [
     {
       "id": "EB",
       "path": "1 Master Academic CV/Evidence_Bank.md",
-      "sha256": "033ba4f9090d9fa098cc071e789a5c5d364ee0813e2462ee097ac29d9635e45f"
+      "sha256": "e2efbf2b779f5a3e74e47998ef54bd070a01aacbb02e00f280c9a5170659490d"
     },
     {
       "id": "PUB",
@@ -25,12 +25,12 @@
     {
       "id": "EXPORT",
       "path": "1 Master Academic CV/Current_Export_Record.json",
-      "sha256": "eff3a463462bc534676817a09de0a1a88fd9830d24d0436b37b551ed18bf07dc"
+      "sha256": "2700a1bff239f0ad4e9e4e42bea5ff5872242245687d27f3a65f8aded4f782b9"
     },
     {
       "id": "CN_CV",
       "path": "9 Chinese CV/hao_CN_CV/resume.tex",
-      "sha256": "e852fdb22194eafdb8b268cd809cd0b51d44141dfef4ece7f6292fe173ac5c2e"
+      "sha256": "61e86efdb54d2952be7631b67bee2164e97515b2c03ee0a35b20d79749651185"
     },
     {
       "id": "CN_WORDING",
@@ -68,6 +68,19 @@
         "evidence_status": "APPLICANT_CONFIRMED",
         "visibility": "PUBLIC",
         "reviewed": "2026-10-05"
+      }
+    },
+    {
+      "id": "VIVA-COMPLETED",
+      "kind": "VIVA_COMPLETED",
+      "date": "2026-12-07",
+      "qualification_id": "EDU-CAM",
+      "selected": true,
+      "provenance": {
+        "source": "EB §2.1",
+        "evidence_status": "APPLICANT_CONFIRMED",
+        "visibility": "PUBLIC",
+        "reviewed": "2026-12-07"
       }
     }
   ],
@@ -766,25 +779,25 @@
       "alt": "{{profile.name}}. {{profile.role_short}} at {{profile.institution_short}}. Low-dimensional materials, synthesis and spectroscopy."
     },
     "cv_document": {
-      "file": "build-resources/public-cv/2026-12-01/Hao_Yu_CV.pdf",
-      "sha256": "bcfa64686d35d3d8c10dac3c707aeb1c9ae9250d29a53d51c5cf661fe71e6c80",
-      "date": "2026-12-01",
+      "file": "build-resources/public-cv/2026-12-07/Hao_Yu_CV.pdf",
+      "sha256": "0cf37eccffeadee0310d13a0a75d15e8640312c873fedea89927f46c21304ca4",
+      "date": "2026-12-07",
       "pages": 4,
-      "source_tex_sha256": "253c809687b4b8d22658698213750689a62fc58f79a8528013c964721f3ba734",
-      "source_pdf_sha256": "3b123d53e90ed4688019b22f44a6949a2f8343e9a68e161666fde7e41e9e000b",
-      "export_sha256": "eff3a463462bc534676817a09de0a1a88fd9830d24d0436b37b551ed18bf07dc",
-      "facts_sha256": "176fbc7e3d2dcf57554ab02de66476be1a1b2c13ff4eb734467c5c997d083644"
+      "source_tex_sha256": "2cf3ca4702396b11f8b47d39b3385f41a44a8a7dd4b728f328d910f9e70e892f",
+      "source_pdf_sha256": "3360d4290048c55ec1312f95be5f1b0cd94e67e6b9add4e6eef27d88fbeb4512",
+      "export_sha256": "2700a1bff239f0ad4e9e4e42bea5ff5872242245687d27f3a65f8aded4f782b9",
+      "facts_sha256": "f07e50c3c58b0c0c4d066f19f783f308ca6651933fe485fb6cffdf5644eb149c"
     },
     "cv_zh": "assets/Hao_Yu_CV_CN.pdf",
     "cv_document_zh": {
-      "file": "build-resources/public-cv/2026-12-01/Hao_Yu_CV_CN.pdf",
-      "sha256": "4d1c3760f7255f0cad89e73fbbe9b3f7176428593b4878829adf9b3001c239e1",
-      "date": "2026-12-01",
+      "file": "build-resources/public-cv/2026-12-07/Hao_Yu_CV_CN.pdf",
+      "sha256": "7f8b349a2c83bcb124893c34db4d5ac13e96bc19cb2a03595947f07171cb22cf",
+      "date": "2026-12-07",
       "pages": 2,
-      "source_tex_sha256": "e852fdb22194eafdb8b268cd809cd0b51d44141dfef4ece7f6292fe173ac5c2e",
-      "source_pdf_sha256": "0a03d02da7b1108957eced7381b52a7f4922f986517d3dcf979937ea1a95790c",
-      "export_sha256": "e852fdb22194eafdb8b268cd809cd0b51d44141dfef4ece7f6292fe173ac5c2e",
-      "facts_sha256": "176fbc7e3d2dcf57554ab02de66476be1a1b2c13ff4eb734467c5c997d083644",
+      "source_tex_sha256": "61e86efdb54d2952be7631b67bee2164e97515b2c03ee0a35b20d79749651185",
+      "source_pdf_sha256": "e021bad9ad95c7ea28b7f56487d3c373c216cbef2c792579d37d8e564bce161b",
+      "export_sha256": "61e86efdb54d2952be7631b67bee2164e97515b2c03ee0a35b20d79749651185",
+      "facts_sha256": "f07e50c3c58b0c0c4d066f19f783f308ca6651933fe485fb6cffdf5644eb149c",
       "selected_output_ids": [
         "J1",
         "J2",
@@ -803,11 +816,11 @@
   },
   "localisation": {
     "locale": "zh-Hans",
-    "reviewed": "2026-12-01",
+    "reviewed": "2026-12-07",
     "records": [
       {
         "id": "PERSON",
-        "source_sha256": "dc4cad212eb6df8c9913e911cb6a261307ebf897d6ebab63a518735f7adc89af",
+        "source_sha256": "5484a55d3b6ca36c167d849162e6be2031f697da9eb138abe6c4e7e52f4c0f1b",
         "fields": {
           "name": "余豪 Hao Yu",
           "role": "工程学博士研究生",
@@ -820,49 +833,49 @@
       },
       {
         "id": "LINKEDIN",
-        "source_sha256": "d0f2685b29c5af84691663a30fb261115ea274c74e80b08a180f1170c1e2ee8a",
+        "source_sha256": "f4a9cfd0539ac5603de11e6bebbee0a1a8496594063e135f47223e9525dbe243",
         "fields": {
           "label": "LinkedIn"
         }
       },
       {
         "id": "SCHOLAR",
-        "source_sha256": "623169d38a77d646d705f3baea1fbed227e7b46b8ef4b710b69f7e95c40be428",
+        "source_sha256": "79500ed6b79b5bd6f1e086bf66858ed32ea432246ee18870343c357bc627ccc6",
         "fields": {
           "label": "Google Scholar"
         }
       },
       {
         "id": "ORCID",
-        "source_sha256": "aa5493a17944e597fe2f2227955ba2f3b9a8a82461091f27558ab29125ec191e",
+        "source_sha256": "1be813d9a3b9ae8fa76831e8c5911e5154c3d18edb9ed78a15049d60228fcfd9",
         "fields": {
           "label": "ORCID"
         }
       },
       {
         "id": "GITHUB",
-        "source_sha256": "1330733fd7be9b683101818cf2d884eab52e5f4cb818b8600e705850f801c89b",
+        "source_sha256": "f9d53ae89dd20a4d397e4cae179bd64a08e3b4e53e6c61117f6e5d7672dd1e6d",
         "fields": {
           "label": "GitHub"
         }
       },
       {
         "id": "CAMBRIDGE",
-        "source_sha256": "e6c9a3a35a203a9b5d297d0f4e3160830df6482715207512e9e5e25119135ba1",
+        "source_sha256": "6ca70bc5373514d13a7da38e44678019a7df192b830e86ab14bd1906cf3ef675",
         "fields": {
           "label": "剑桥大学个人主页"
         }
       },
       {
         "id": "GROUP",
-        "source_sha256": "b4e733049c5d7b0c9756a33d61183774a5670eb9d8e2b78e40d8006d2face1ed",
+        "source_sha256": "9a0e2156e86e8f3af7c3c4e4e76c63999ed2b5786b2874c9932295d2a0953a2b",
         "fields": {
           "label": "Hofmann 课题组"
         }
       },
       {
         "id": "J1",
-        "source_sha256": "5e10f898353cd25cf55a8ba31e62d8c86120b2767d6f3a26113c525190d06fa5",
+        "source_sha256": "43b9f823ad425cba2338c5e0834c667f0636efb7990fe1ea5eb5670b3c4dca7b",
         "fields": {
           "contribution": "第一作者。设计并开展 CSS-CVD 生长和拉曼／PL 测量；与 Stephan Hofmann 共同撰写论文。",
           "link_labels": [
@@ -872,7 +885,7 @@
       },
       {
         "id": "J2",
-        "source_sha256": "f6310d4ca0385e5bf2db4d2ab8d12a4f44d4b961ea6722dcd7e3ccfcdce53023",
+        "source_sha256": "42961a408869e559ea0e7d74a647db3701925b246886f1414e214d065b7d50b0",
         "fields": {
           "contribution": "作为共同作者，开展拉曼及 SEM 数据采集与分析，包括在易产生充电效应的衬底上进行 SEM 成像。",
           "link_labels": [
@@ -882,7 +895,7 @@
       },
       {
         "id": "J3",
-        "source_sha256": "98e975c2b3541c727be5f0a030c56aef75d617cd9cdddf84f2f9ae5b3d8a4e76",
+        "source_sha256": "72e7d83415f8633b919376e171a7b56ac90271b918dfd721a1faa49a00ccd88f",
         "fields": {
           "contribution": "第二作者，参与测量、设计与模拟。论文更正见 Nano Letters 24(41), 13103–13104（2024）。",
           "link_labels": [
@@ -893,7 +906,7 @@
       },
       {
         "id": "J4",
-        "source_sha256": "9e8b4e01f4478f3506de5cb67a12de1c182702e88cf1c9cadd53e8f7ba346927",
+        "source_sha256": "4bfd2f54b5ea8ded0e132cbd612f98a28f4a2521d8cfc137b8a91759f8e143df",
         "fields": {
           "contribution": "共同作者。论文中的 CRediT 贡献声明列明我的工作为数据分析。",
           "link_labels": [
@@ -903,7 +916,7 @@
       },
       {
         "id": "S1",
-        "source_sha256": "545a8e681f6dadedef38050671da23de0fd742944cbe99c6ab8c912424769791",
+        "source_sha256": "6ee1da223f50c1e0cd736cfac541385f92c463015ab785541febfc3ca7713a07",
         "fields": {
           "contribution": "合作论文；我承担拉曼／PL 测量与数据分析。",
           "link_labels": [
@@ -913,7 +926,7 @@
       },
       {
         "id": "S2",
-        "source_sha256": "fe581cd09920d8e581fe9a200725851be99c5cbbc9899ad2cab6b40478b51dec",
+        "source_sha256": "bbfca65dca4e6b78b72692bbb211fa2556ef9b67bda7c5e9761d386031e95b7c",
         "fields": {
           "contribution": "以共同作者身份参与教程稿件（Materials for Quantum Technology，{{status:S2:lower}}），提供 WS₂、MoS₂ 样品、生长配方和拉曼光谱分析流程。",
           "link_labels": []
@@ -921,7 +934,7 @@
       },
       {
         "id": "P1",
-        "source_sha256": "a730945a19040cd044bb922828850a299c0557b6466dfa7bc82fdcbe0736b7db",
+        "source_sha256": "c98b16422987d7d2b4932307e6da541225c170046fb26762c2cb2f9a4a82bfe4",
         "fields": {
           "contribution": "第一作者稿件（{{status:P1:lower}}），题目暂定。",
           "link_labels": []
@@ -929,7 +942,7 @@
       },
       {
         "id": "SW1",
-        "source_sha256": "0f9c4d845a00c3aecf47ff24562984d4b54d04b0294e826183910d87ef291918",
+        "source_sha256": "ff079229711142d81400c134a618d980e5a5f531fe10fb3fb8da40c924042c9c",
         "fields": {
           "contribution": "用于拉曼与光致发光（PL）数据分析的 Python 工具包，支持预处理、峰拟合、空间映射和批量处理，导出时保留相关元数据。采用 BSD 3-Clause 许可证。",
           "link_labels": [
@@ -939,7 +952,7 @@
       },
       {
         "id": "EXP-REP",
-        "source_sha256": "7132cb57f58443a8785cff7a7d8ce8a3d71f23585513f925ea72c7af8f4c149b",
+        "source_sha256": "8ea1b56f2364e0a8b9abe361eb384eb1ecdef698916ff51d08825c9d0ae2be6b",
         "fields": {
           "role": "研究生学术代表",
           "organisation": "剑桥大学工程系",
@@ -950,7 +963,7 @@
       },
       {
         "id": "EXP-INNO",
-        "source_sha256": "620da092f09d1b3572a826855364644d03e144353216415fbcd2781033592f84",
+        "source_sha256": "45e642b782d710a992153397e55391e74477c21d43df2280feef83db17ece78a",
         "fields": {
           "role": "投资分析实习生",
           "organisation": "英诺天使基金",
@@ -962,7 +975,7 @@
       },
       {
         "id": "EXP-JUDGE",
-        "source_sha256": "f67331b3bd519914f685c64283c3af3f189d39b58887daf2a625021b7db11a55",
+        "source_sha256": "b2ac1a6b007e943fabb7f6b3adb40ad5aaf57ee5cf991d16eba393f43c9341e6",
         "fields": {
           "role": "EnterpriseTECH 分析员",
           "organisation": "剑桥大学嘉治商学院",
@@ -974,7 +987,7 @@
       },
       {
         "id": "EXP-BOE",
-        "source_sha256": "4d4d13103b8be8cd689fcaaaaea28cac682c227ab529dc87024a833b4863a026",
+        "source_sha256": "99d47cfab21593987ea8290531b2af8b1c1c74c6d6ba4cdb28d4cca302b784ec",
         "fields": {
           "role": "校园大使",
           "organisation": "京东方科技集团",
@@ -986,7 +999,7 @@
       },
       {
         "id": "EDU-CAM",
-        "source_sha256": "ce626bdd70c15044df7daaf4d5037f5192740e6fb74e19d13b8196d755516737",
+        "source_sha256": "2a31de9066738aaae142de1bfd84151f34c2b4971d0d56f0738dbf59f66af5f3",
         "fields": {
           "title": "{{profile.institution}} · {{profile.discipline}}博士研究生",
           "dates": "2022年10月 – 至今",
@@ -999,7 +1012,7 @@
       },
       {
         "id": "EDU-OX",
-        "source_sha256": "ef83a146442ec840afbd8bebd44b4e26118ba8ed08ca0fb27f1eac72e335de04",
+        "source_sha256": "e281b431c710c4239af324056f83a4e388b1c140a6f66effd22a1a7c84c65672",
         "fields": {
           "title": "牛津大学 · 材料科学本硕连读（MEng）",
           "dates": "2018年10月 – 2022年7月",
@@ -1010,7 +1023,7 @@
       },
       {
         "id": "A1",
-        "source_sha256": "d064ec9a32bd659c416c8fe0347e86e67bc44b861f0c0af3f8dba96c6301145a",
+        "source_sha256": "b35a8617e97a7d6b7eee8bdb41d4b1d4f88b6ac134be7d4002d294ba7b275448",
         "fields": {
           "title": "剑桥哲学学会博士研究资助",
           "dates": "2025–2026"
@@ -1018,7 +1031,7 @@
       },
       {
         "id": "A2",
-        "source_sha256": "325e0dbee2e75d3fa212d5923c5f9ecde843e99f53c9a93a3d6711b4ae5205ab",
+        "source_sha256": "95959a303934a51ac53da0a7199bd661fa06d23362a4da1766a047fbdf0b439a",
         "fields": {
           "title": "牛津大学 Trinity College · Exhibition Scholar",
           "dates": "2020–2022"
@@ -1026,7 +1039,7 @@
       },
       {
         "id": "A3",
-        "source_sha256": "060014e9fe9eb555d6587757791834f5993c17290da2991cbf885b1c4fa53c27",
+        "source_sha256": "9856a3c0ff4afbfa992dc6069c2b9e5ee3284374522207337f7d3f4c2d0fde47",
         "fields": {
           "title": "新加坡教育部 SM1 奖学金",
           "dates": "2014–2017"
@@ -1034,7 +1047,7 @@
       },
       {
         "id": "PROFILE",
-        "source_sha256": "caa7a77519357515963cfdfa7c88b274d669417588474094fc2d4a39578681d4",
+        "source_sha256": "94368502e7efc9b4b4a59316e1d55d2fd708b5b02cb64ecaaf05fd50ae65d593",
         "fields": {
           "title": "低维材料生长与光谱表征",
           "dates": "",
@@ -1046,7 +1059,7 @@
       },
       {
         "id": "ABOUT",
-        "source_sha256": "d62b04db208452607961ea3da4569114f470afabb478a7eb2ab34ed66b3539f7",
+        "source_sha256": "b3cb149dad7ad49232181220eb2c511cad30c5fa98d1843805ccd8924d6aa4e4",
         "fields": {
           "title": "研究简介",
           "dates": "",
@@ -1060,7 +1073,7 @@
       },
       {
         "id": "THEME-1",
-        "source_sha256": "636671931b2ed704621c172fc897c983213c4c177da2b9ccbfd10e509fe478e0",
+        "source_sha256": "9ab45d71a0b4b364b4b9f3f7eda9d3b57a1d3527932616a8b16fec996d44439b",
         "fields": {
           "title": "材料生长与前驱体输运",
           "dates": "",
@@ -1072,7 +1085,7 @@
       },
       {
         "id": "THEME-2",
-        "source_sha256": "1c996455fcec1ae9eb7fdc90a8a1bfa94c89a5577b9dab9822bec271d76507e9",
+        "source_sha256": "1b5a1730dbe63122c543b0bad15d8d2b78948fad75177c6f61fad4d725c50eb6",
         "fields": {
           "title": "显微、光谱与结构表征",
           "dates": "",
@@ -1084,7 +1097,7 @@
       },
       {
         "id": "THEME-3",
-        "source_sha256": "be6ab5a173c58f7f567763f1701ddd90d728bae64398a81535c6117602604236",
+        "source_sha256": "913b4964141beea5e08c00af48c17872bdb37b7978b5022ec88b23ba6ef18f54",
         "fields": {
           "title": "科研软件与数据分析",
           "dates": "",
@@ -1096,7 +1109,7 @@
       },
       {
         "id": "PROJECT-CSS",
-        "source_sha256": "f0271727e7d5e3c2eff635cbb0dead6e90f9e64c06c871c728a95b1ac63cebc8",
+        "source_sha256": "c4b84d7f8ee32b536fb19fe3555f53be78f2c1802ba01f690c3fc6542b7f820b",
         "fields": {
           "title": "钨氧化物与硫化物纳米结构的近空间生长",
           "dates": "2023年2月 – 2025年1月",
@@ -1112,7 +1125,7 @@
       },
       {
         "id": "PROJECT-WS2",
-        "source_sha256": "cf3170e602b16c576026d8a6dc59e6fbbaeeeff971f51ca2ec930019825a2c84",
+        "source_sha256": "06da52166892411eb878cd6491b8ec80fdc1ed8c09e6265a5f94fb2e75285059",
         "fields": {
           "title": "NaCl 辅助的 WS₂ 近空间生长",
           "dates": "2025年6月 – 2026年4月",
@@ -1127,7 +1140,7 @@
       },
       {
         "id": "PROJECT-MOS2",
-        "source_sha256": "b0a38bf1499d3eef8c5ccc215bb954c7d3008f0b546824ff60299b4cbf7b3ca7",
+        "source_sha256": "564a8d77d3473de277e4a188c4ad80bfcad33d85b02302d1a6f60ae4c2c4f65d",
         "fields": {
           "title": "直接写入 MoS₂ 的光学表征",
           "dates": "2025年6月 – 8月",
@@ -1143,7 +1156,7 @@
       },
       {
         "id": "PROJECT-SOFTWARE",
-        "source_sha256": "9d769d06012d170e177411dbf012ac8279aa5237c62fb909492e8d541fbf02c0",
+        "source_sha256": "1a1c38757064aff400ec1f3e6cdc93386614d51f0f919f00f6cf7219a4307dc8",
         "fields": {
           "title": "RamanPL_2D",
           "dates": "科研软件",
@@ -1159,7 +1172,7 @@
       },
       {
         "id": "PROJECT-PHOTONICS",
-        "source_sha256": "fe8061ef2f29965f0144d6919c3dcd6cdf57e5d81503df66e25d0d40005299b4",
+        "source_sha256": "9456ba9e3ebc7d8c49f2dabee6fc786e98b683547f9f4d1e3432a46955ec1701",
         "fields": {
           "title": "光子共振调谐",
           "dates": "2021年9月 – 2022年6月",
@@ -1176,7 +1189,7 @@
       },
       {
         "id": "PRACTICE",
-        "source_sha256": "b83902758f796e674266297f2d053222d5f7c5395543258b146a8de41a053856",
+        "source_sha256": "c04ce446b798f678687d9a49a4018e0128544803ab340874ad3f6a480feb6638",
         "fields": {
           "title": "科研培训与实验室工作",
           "dates": "科研实践",
@@ -1189,7 +1202,7 @@
       },
       {
         "id": "POSTER-TMD",
-        "source_sha256": "b0578f0992fadd5d40919b41ac3ba198a6c12089a753f9b4a32b1c4400a430d7",
+        "source_sha256": "8064593de251e9e67bc88ab35b3bfb97940ad3677f35332dc323a692f2ab47a4",
         "fields": {
           "title": "2D TMDs 2026 · 新加坡",
           "dates": "2026年6月28日 – 7月2日",
@@ -1202,7 +1215,7 @@
       },
       {
         "id": "POSTER-IWEPNM",
-        "source_sha256": "e6eea3a90d4235dbeacab88bf1fb67830025b85159c6674e18dbd146a9127e63",
+        "source_sha256": "5e371622cc0a5ef62167ebc38d8d9663e6f8010c687dcda6b81b35f9bb193e65",
         "fields": {
           "title": "IWEPNM 2026 · 奥地利蒂罗尔州基希贝格",
           "dates": "2026年3月1日",
@@ -1215,7 +1228,7 @@
       }
     ],
     "presentation": {
-      "source_sha256": "b24c9774adddbced03007b87e66e4b62fcc0df1d01cc29e8fa900a293f1fd6e9",
+      "source_sha256": "6cd8dcf4b09a1a8258bac32dd0073a0ec6afbecbf4324ef9736d0809c88b368a",
       "title": "{{profile.name}} | 材料生长与光谱表征 | {{profile.institution_short}}",
       "description": "{{profile.name}}，{{profile.institution_short}}{{profile.role}}。研究低维材料生长、输运模拟、显微与光谱表征，并开发 Python 数据分析工具。{{event:THESIS-SUBMITTED:sentence}}",
       "social": {

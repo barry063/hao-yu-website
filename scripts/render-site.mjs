@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, escapeHTML as e, formatDate, normalise, STATUS } from './public-content.mjs';
+import { ROOT, escapeHTML as e, formatDate, milestoneDate, milestoneLabel, normalise, STATUS } from './public-content.mjs';
 import { UI, STATUS_ZH } from './localisation.mjs';
 
 export function renderSite(data, locale='en') {
@@ -16,7 +16,7 @@ export function renderSite(data, locale='en') {
   const group = data.links.find(l => l.id === 'GROUP' && l.selected);
   if (!group) throw new Error('Missing group link');
   const contactLinks = profileLinks.filter(l => ['LINKEDIN','SCHOLAR','ORCID'].includes(l.id));
-  const event = n.events.find(e => e.kind === 'THESIS_SUBMITTED');
+  const event = n.milestone;
   const person = { '@type':'Person', '@id':s.base_url+'#person', name:s.name, url:s.base_url,
     email:`mailto:${s.email}`, jobTitle:s.role, affiliation:{'@type':'Organization',name:s.institution},
     sameAs:profileLinks.filter(l => l.id !== 'EMAIL').map(l => l.url) };
@@ -46,7 +46,7 @@ ${metadata.map(([kind,key,val]) => `<meta ${kind}="${key}" content="${e(val)}">`
 <p class="hero-role">${e(s.role)}</p>
 <h2 class="hero-statement" data-record="PROFILE">${e(r('PROFILE').title)}</h2>
 <p class="hero-summary">${e(r('PROFILE').text[0])}</p>
-${event ? `<p class="status-line" data-record="STATUS"><span class="status-dot" aria-hidden="true"></span>${e(ui.thesis)} ${time(event.date)}</p>` : ''}
+${event ? `<p class="status-line" data-record="STATUS"><span class="status-dot" aria-hidden="true"></span>${e(milestoneLabel(event,locale))}${locale==='zh'&&event.kind==='VIVA_COMPLETED'?'，':' '}<time datetime="${e(event.date)}">${e(milestoneDate(event,locale))}</time></p>` : ''}
 <p class="hero-actions"><a class="btn" href="#projects">${e(ui.explore)} <span aria-hidden="true">↓</span></a><a class="text-link" href="${e(asset(s.cv))}">${e(ui.cvLink)} ${arrow}</a></p>
 <ul class="profile-links">${profileLinks.map(l => `<li><a href="${e(l.url)}">${e(l.label)}</a></li>`).join('\n')}</ul>`;
   const projects = `<div class="project-grid">${section('projects').map(r => `<article class="project-card" data-record="${r.id}">
