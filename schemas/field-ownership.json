@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-12-01",
+  "reviewed": "2026-12-07",
   "note": "December publication refresh proposal; promote this register with its matching dataset. S1 is published online; both public PDFs and affected Chinese text have separate renewed review.",
   "fields": [
     {
@@ -5604,6 +5604,48 @@
       "mode": "EDITORIAL",
       "outputs": [
         "zh/index.html",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "VIVA-COMPLETED.kind",
+      "owner": "EB §2.1",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "VIVA-COMPLETED.date",
+      "owner": "EB §2.1",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
+        "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
+      ]
+    },
+    {
+      "id": "VIVA-COMPLETED.qualification_id",
+      "owner": "EB §2.1",
+      "type": "string",
+      "evidence_status": "APPLICANT_CONFIRMED",
+      "visibility": "PUBLIC",
+      "mode": "SHARED",
+      "outputs": [
+        "index.html",
+        "zh/index.html",
+        "assets/Hao_Yu_CV.pdf (independent reviewed selection)",
         "assets/Hao_Yu_CV_CN.pdf (independent reviewed selection)"
       ]
     }

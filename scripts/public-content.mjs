@@ -36,6 +36,20 @@ export function formatDate(value, locale='en') {
   if(locale==='zh')return `${y}年${m}月${d}日`;
   return `${d} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m - 1]} ${y}`;
 }
+export function qualificationMilestone(data, id='EDU-CAM') {
+  const events = data.qualification_events.filter(event => event.selected && event.qualification_id===id);
+  return ['DEGREE_AWARDED','VIVA_COMPLETED','THESIS_SUBMITTED'].map(kind=>events.find(event=>event.kind===kind)).find(Boolean);
+}
+export function milestoneLabel(event, locale='en') {
+  return (locale==='zh'?{THESIS_SUBMITTED:'博士论文已提交',VIVA_COMPLETED:'博士答辩通过',DEGREE_AWARDED:'学位已授予'}
+    :{THESIS_SUBMITTED:'Thesis submitted',VIVA_COMPLETED:'Viva (oral defense) passed',DEGREE_AWARDED:'Degree awarded'})[event.kind];
+}
+export function milestoneDate(event, locale='en') {
+  if(event.kind!=='VIVA_COMPLETED')return formatDate(event.date,locale);
+  const [year,month]=event.date.split('-');
+  return locale==='zh'?year+' 年 '+Number(month)+' 月':formatDate(event.date).replace(/^\d+ /,'');
+}
+const milestoneText = (event,locale) => milestoneLabel(event,locale)+(locale==='zh'&&event.kind==='VIVA_COMPLETED'?'，':' ')+milestoneDate(event,locale);
 export function entities(data) {
   return [data.profile, ...['qualification_events','links','outputs','experience','qualifications','awards','narratives'].flatMap(k => data[k])];
 }
@@ -128,8 +142,7 @@ export function resolveText(text, data, locale='en') {
     if (kind === 'event') {
       const e = data.qualification_events.find(e => e.id === id && e.selected);
       if (e) {
-        const label = (locale==='zh'?{THESIS_SUBMITTED:'博士论文已提交',VIVA_COMPLETED:'已完成答辩',DEGREE_AWARDED:'学位已授予'}:{THESIS_SUBMITTED:'Thesis submitted',VIVA_COMPLETED:'Viva completed',DEGREE_AWARDED:'Degree awarded'})[e.kind];
-        if (form === 'sentence') return locale==='zh' ? `${label}（${formatDate(e.date,locale)}）。` : `${label} ${formatDate(e.date)}.`;
+        if (form === 'sentence') return e.kind==='THESIS_SUBMITTED'&&locale==='zh' ? `${milestoneLabel(e,locale)}（${milestoneDate(e,locale)}）。` : milestoneText(e,locale)+(locale==='zh'?'。':'.');
       }
     }
     if (kind === 'qualification' && form === 'thesis') {
@@ -158,10 +171,10 @@ export function normalise(data, locale='en') {
     return { id:r.id, destination, title:render(r.title), dates:r.dates,
       text:text.map(render), links, ...r.provenance };
   };
-  const event = data.qualification_events.find(e => e.selected && e.kind === 'THESIS_SUBMITTED');
+  const event = qualificationMilestone(data);
   const records = data.narratives.filter(r => r.selected).map(r => record(r, r.destination));
-  if (event) records.splice(1, 0, {id:'STATUS',destination:'top',title:UI[locale].thesis,dates:formatDate(event.date,locale),
-    text:[locale==='zh'?`${p.institution}${p.role}。博士论文于${formatDate(event.date,locale)}提交。`:`${p.role} at the ${p.institution}. Thesis submitted on ${formatDate(event.date)}.`],links:[],...event.provenance});
+  if (event) records.splice(1, 0, {id:'STATUS',destination:'top',title:milestoneLabel(event,locale),dates:milestoneDate(event,locale),
+    text:[milestoneText(event,locale)+(locale==='zh'?'。':'.')],links:[],...event.provenance});
   records.push(...data.outputs.filter(o => o.selected).map(o => record({...o,dates:o.year ? String(o.year) : statuses[o.status]}, 'publications',
     o.status === 'PUBLISHED' ? [o.authors,o.venue,o.contribution] : [o.contribution])));
   const monthLabel = (month, includeYear=true) => {
@@ -172,17 +185,21 @@ export function normalise(data, locale='en') {
   for (const key of ['experience','qualifications','awards']) records.push(...data[key].filter(r => r.selected).map(r => {
     if (key === 'experience') r = {...r,title:r.role + ' · ' + r.organisation,
       dates:locale==='zh'?monthLabel(r.start_month)+' – '+monthLabel(r.end_month):monthLabel(r.start_month,r.start_month.slice(0,4)!==r.end_month.slice(0,4)) + ' – ' + monthLabel(r.end_month)};
-    const item=record(r,{experience:'experience',qualifications:'education',awards:'awards'}[key]);
-    if(key==='qualifications')for(const event of data.qualification_events.filter(e=>e.selected&&e.qualification_id===r.id&&e.kind!=='THESIS_SUBMITTED'))
-      item.text.push(locale==='zh'?`${{VIVA_COMPLETED:'已完成答辩',DEGREE_AWARDED:'学位已授予'}[event.kind]}（${formatDate(event.date,locale)}）。`:`${{VIVA_COMPLETED:'Viva completed',DEGREE_AWARDED:'Degree awarded'}[event.kind]} ${formatDate(event.date)}.`);
+    const latest=key==='qualifications'?qualificationMilestone(data,r.id):undefined;
+    const historicToken='{{event:THESIS-SUBMITTED:sentence}}';
+    const raw=r.text||[];
+    const hasStatus=Boolean(latest&&raw.some(value=>value.includes(historicToken)));
+    const displayText=hasStatus?raw.map(value=>value.replace(historicToken,'{{event:'+latest.id+':sentence}}')):raw;
+    const item=record(r,{experience:'experience',qualifications:'education',awards:'awards'}[key],displayText);
+    if(latest&&!hasStatus&&latest.kind!=='THESIS_SUBMITTED')item.text.push(milestoneText(latest,locale)+(locale==='zh'?'。':'.'));
     return item;
   }));
-  return {reviewed:data.release_date,locale,site:{...p,...config,title:render(config.title),description:render(config.description),
+  return {reviewed:data.release_date,locale,site:{...p,...config,title:render(config.title),description:render(event ? config.description.replace('{{event:THESIS-SUBMITTED:sentence}}','{{event:'+event.id+':sentence}}') : config.description),
       base_url:original.presentation.url,url:original.presentation.url+(locale==='zh'?'zh/':''),bibliographic_name:original.profile.name,
       image:locale==='zh'?'assets/og-image-zh.png':'assets/og-image.png'},
     profiles:[{id:'EMAIL',label:UI[locale].email,url:`mailto:${p.email}`},...data.links.filter(l => l.selected && l.id !== 'GROUP')],
-    records, outputs:data.outputs.filter(o => o.selected), events:data.qualification_events.filter(e => e.selected),
+    records, milestone:event, outputs:data.outputs.filter(o => o.selected), events:data.qualification_events.filter(e => e.selected),
     cv_authors:Object.fromEntries(data.outputs.filter(o => o.cv_authors).map(o => [o.id,render(o.cv_authors)])),
     social:{name:p.name,role:p.role,institution:p.institution,topic:config.social.topic,
-      status:event ? `${UI[locale].thesis} ${formatDate(event.date,locale)}` : '',alt:render(config.social.alt)}};
+      status:event ? milestoneText(event,locale) : '',alt:render(config.social.alt)}};
 }

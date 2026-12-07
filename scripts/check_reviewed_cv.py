@@ -20,6 +20,12 @@ def link_identity(url):
     return url.casefold() if parts.hostname == 'doi.org' else url
 
 
+def displayed_milestones(data):
+    selected = [event for event in data['qualification_events'] if event['selected']]
+    later = {event['qualification_id'] for event in selected if event['kind'] != 'THESIS_SUBMITTED'}
+    return [event for event in selected if event['kind'] != 'THESIS_SUBMITTED' or event['qualification_id'] not in later]
+
+
 def check_reviewed_cv(filename, data, locale='en'):
     assert locale in ['en', 'zh'], 'Unsupported CV locale'
     if locale == 'zh':
@@ -46,12 +52,11 @@ def check_reviewed_cv(filename, data, locale='en'):
         role = data['profile']['role']
         role = 'PhD researcher' if role == 'PhD researcher in Engineering' else role
         assert compact(role) in text, 'Public role differs from reviewed CV'
-        for event in data['qualification_events']:
-            if not event['selected']:
-                continue
-            label = {'THESIS_SUBMITTED': 'Thesis submitted', 'VIVA_COMPLETED': 'Viva completed', 'DEGREE_AWARDED': 'Degree awarded'}[event['kind']]
+        for event in displayed_milestones(data):
+            label = {'THESIS_SUBMITTED': 'Thesis submitted', 'VIVA_COMPLETED': 'Viva passed', 'DEGREE_AWARDED': 'Degree awarded'}[event['kind']]
             d = date.fromisoformat(event['date'])
-            assert compact(f'{label} {d.day} {d:%B %Y}') in text, 'Qualification milestone differs from reviewed CV'
+            expected = f'{label} {d:%B %Y}' if event['kind'] == 'VIVA_COMPLETED' else f'{label} {d.day} {d:%B %Y}'
+            assert compact(expected) in text, 'Qualification milestone differs from reviewed CV'
         if not any(e['selected'] and e['kind'] == 'DEGREE_AWARDED' for e in data['qualification_events']):
             assert 'degreepending' in text, 'Pending degree status omitted'
         links = {link_identity(l['uri']) for p in pdf.pages for l in p.hyperlinks}
@@ -121,12 +126,11 @@ def check_chinese_cv(filename, data):
         for output in data['outputs']:
             if compact(output['title']) in text:
                 assert output['id'] in document['selected_output_ids'], 'Undeclared Chinese CV output'
-        for event in data['qualification_events']:
-            if not event['selected']:
-                continue
+        for event in displayed_milestones(data):
             d = date.fromisoformat(event['date'])
-            label = {'THESIS_SUBMITTED': '提交', 'VIVA_COMPLETED': '完成答辩', 'DEGREE_AWARDED': '学位授予'}[event['kind']]
-            assert compact(f'{d.year}年{d.month}月{d.day}日{label}') in text, 'Qualification milestone differs from Chinese CV'
+            label = {'THESIS_SUBMITTED': '提交', 'VIVA_COMPLETED': '通过博士答辩', 'DEGREE_AWARDED': '学位授予'}[event['kind']]
+            expected = f'博士答辩通过，{d.year}年{d.month}月' if event['kind'] == 'VIVA_COMPLETED' else f'{d.year}年{d.month}月{d.day}日{label}'
+            assert compact(expected) in text, 'Qualification milestone differs from Chinese CV'
         if not any(e['selected'] and e['kind'] == 'DEGREE_AWARDED' for e in data['qualification_events']):
             assert '学位待授予' in text, 'Pending degree status omitted from Chinese CV'
         status_labels = {'ACCEPTED': '已接收', 'SUBMITTED': '已投稿', 'UNDER_REVIEW': '审稿中', 'IN_PREPARATION': '撰写中'}
